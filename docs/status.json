@@ -1,53 +1,53 @@
 {
  "schema": 2,
- "generated_utc": "2026-11-29T18:31:03+00:00",
+ "generated_utc": "2026-11-29T18:41:07+00:00",
  "session": "CLOSED",
  "settled_close_date": "2026-11-27",
  "tickers": {
   "BTC-USD": {
    "label": "BTC-USD",
    "kind": "stock",
-   "price": 60621.4,
+   "price": 60650.2,
    "prev_close": 59866.4,
-   "day_pct": 1.26,
-   "rsi": 30.4,
+   "day_pct": 1.31,
+   "rsi": 30.5,
    "keltner": "NONE",
    "momentum": "BUY",
-   "upper": 70299.5,
-   "lower": 58578.7,
-   "ma3": 60327.5,
+   "upper": 70303.9,
+   "lower": 58579.8,
+   "ma3": 60337.1,
    "buy_trigger": {
     "R": 60584.8
    },
    "sell_trigger": {},
    "nearest_trigger_pct": -0.1,
    "sigma_pct": 1.601,
-   "z": 0.79,
-   "margin_k_pct": 2.9853,
-   "margin_r_pts": 0.403,
+   "z": 0.82,
+   "margin_k_pct": 2.9999,
+   "margin_r_pts": 0.529,
    "knife_edge": false
   },
   "ETH-USD": {
    "label": "ETH-USD",
    "kind": "stock",
-   "price": 1670.0,
+   "price": 1669.76,
    "prev_close": 1661.08,
-   "day_pct": 0.54,
+   "day_pct": 0.52,
    "rsi": 29.2,
    "keltner": "NONE",
    "momentum": "WATCH BUY",
-   "upper": 2019.72,
-   "lower": 1611.76,
-   "ma3": 1672.94,
+   "upper": 2019.71,
+   "lower": 1611.72,
+   "ma3": 1672.86,
    "buy_trigger": {
     "R": 1678.52
    },
    "sell_trigger": {},
    "nearest_trigger_pct": 0.5,
    "sigma_pct": 1.602,
-   "z": 0.34,
-   "margin_k_pct": 3.7956,
-   "margin_r_pts": 0.766,
+   "z": 0.33,
+   "margin_k_pct": 3.7934,
+   "margin_r_pts": 0.796,
    "knife_edge": false
   }
  },
@@ -482,5 +482,7 @@
    }
   }
  },
- "intraday_sent": []
+ "intraday_sent": [
+  "BTC-USD:BUY:r"
+ ]
 }
