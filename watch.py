@@ -76,6 +76,29 @@ def holdings():
 
 
 HOLDINGS_SOURCE = "none"
+
+
+def _costs_file():
+    """costs.json in the same PRIVATE repo: {"avg_cost": {TICKER: cost per share in its own currency}},
+    set from Telegram (/holdings NVDA cost 182.50) or edited there by Dongmin. Never printed."""
+    repo = os.environ.get("HOLDINGS_REPO", "").strip() or CFG.get("holdings_repo", "")
+    tok = os.environ.get("HOLDINGS_TOKEN", "").strip()
+    if not repo or not tok:
+        return {}
+    req = urllib.request.Request(f"https://api.github.com/repos/{repo}/contents/costs.json",
+                                 headers={"Authorization": f"Bearer {tok}", "User-Agent": "stock-alerts",
+                                          "Accept": "application/vnd.github.raw+json",
+                                          "X-GitHub-Api-Version": "2022-11-28"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r_:
+            c = json.load(r_)
+        return {k: float(v) for k, v in (c.get("avg_cost") or {}).items() if v}
+    except Exception as e:
+        print(f"costs file not read ({type(e).__name__})", file=sys.stderr)
+        return {}
+
+
+COSTS = None
 H0 = holdings()
 H = H0
 
@@ -575,6 +598,8 @@ def plan_text(t, side):
         frm, to = fx_action(t, side)
         return (f"<b>A good time to buy {CURRENCY.get(to, to)} with {CURRENCY.get(frm, frm)}.</b> "
                 f"Your {frm} gets more {to} than it usually does.")
+    if side == "BUY" and t in (CTX.get("clear") or set()):
+        return "No order. Your clear-out rule is active for this one (too far below what you paid), so buys fire nothing."
     if H is None:
         return "Your holdings aren't loaded, so I can't say whether this triggers an order."
     if OR.shape(H) == "v2":
@@ -2105,6 +2130,98 @@ def _migrate_hedge(rec):
     return rec
 
 
+# ---------------------------------------------------------------- the clear-out rule (Dongmin 2026-11-30)
+# A held single stock has fallen so far below what he paid that even a full rebound to the top of its
+# normal range, or to the price where momentum would reach 70, still leaves a loss: advise clearing it.
+# Advice only: it never arms or fires an order; while it is active, Rule A buys on that ticker fire nothing.
+CLEAR_REMIND_DAYS = 7
+
+
+def rsi_top_price(d):
+    """The price at which the 14-day momentum score would reach 70 at the next close."""
+    if d.get("ag") is None or d.get("al") is None:
+        return None
+    g = 13 * (7 / 3 * d["al"] - d["ag"])
+    return d["c"][-1] + max(g, 0.0)
+
+
+def clear_out_state(o, cost):
+    ev, d = o["ev"], o["d"]
+    rtop = rsi_top_price(d)
+    ceiling = max(x for x in (ev["up"], rtop) if x is not None)
+    return {"cost": cost, "px": ev["px"], "kc_top": ev["up"], "rsi_top": rtop, "ceiling": ceiling,
+            "loss_pct": (ev["px"] / cost - 1) * 100, "best_pct": (ceiling / cost - 1) * 100,
+            "active": ceiling < cost}
+
+
+def clear_out_messages(rows, state, sess):
+    """Run before decide(), so a Rule A buy on an active ticker already says it fires nothing."""
+    global COSTS
+    cfg = CFG.get("clear_out") or {}
+    if not cfg.get("enabled", True) or H is None:
+        return []
+    if COSTS is None:
+        COSTS = _costs_file()
+    held = {t for t, v in (H.get("tickers") or {}).items() if v.get("shares")}
+    mem = state.setdefault("clear_out", {})          # t -> {"active": bool, "told": date, "asked": date}
+    today = (CTX.get("today") or dt.date.today())
+    out = []
+    for o in rows:
+        t = o["t"]
+        if t not in cfg.get("tickers", []) or t not in held or "ag" not in o["d"]:
+            continue
+        m = mem.setdefault(t, {})
+        cost = COSTS.get(t)
+        if not cost:
+            # Missing cost: ask only when it has fallen hard (under the bottom of its range).
+            last = m.get("asked")
+            if o["ev"]["px"] < o["ev"]["lo"] and (not last or (today - dt.date.fromisoformat(last)).days >= CLEAR_REMIND_DAYS):
+                m["asked"] = today.isoformat()
+                out.append((f"❓ <b>WHAT DID YOU PAY? · {esc(label(t))}</b>\n"
+                            f"{esc(full_name(t, o))} is {rate(t, o['ev']['px'])}, under the bottom of its normal range.\n"
+                            f"{RULE}\n\nTo check the clear-out rule I need your average cost per share (moomoo: "
+                            f"'Avg cost'). Send:\n<code>/holdings {esc(t)} cost 123.45</code>\nthen /confirm.", None))
+            continue
+        st = clear_out_state(o, cost)
+        was = m.get("active", False)
+        m["active"] = st["active"]
+        if not st["active"]:
+            m.pop("told", None)
+            continue
+        last = m.get("told")
+        if was and last and (today - dt.date.fromisoformat(last)).days < CLEAR_REMIND_DAYS:
+            continue
+        m["told"] = today.isoformat()
+        out.append(clear_out_message(o, st, sess, reminder=was))
+    CTX["clear"] = {t for t, m in mem.items() if m.get("active")}
+    return out
+
+
+def clear_out_message(o, st, sess, reminder=False):
+    t, ev, d = o["t"], o["ev"], o["d"]
+    lines = head_block("🛑", "CONSIDER CLEARING" + (" (REMINDER)" if reminder else ""), t, ev["px"], d["c"][-1],
+                       full_name(t, o), [f"Loss <b>{st['loss_pct']:+.1f}%</b> · best rebound in range still "
+                                         f"<b>{st['best_pct']:+.1f}%</b> · Fires? <b>No order</b>"],
+                       f"{when_text()} · {sess_text(t, sess)}")
+    m = lambda x: money(t, x)
+    lines += [f"You paid about <b>{m(st['cost'])}</b> a share; it is {m(st['px'])} now.", "",
+              "Even if it rebounds all the way up:",
+              f"• to the top of its normal range: <b>{m(st['kc_top'])}</b>",
+              (f"• to where momentum would reach 70: <b>{m(st['rsi_top'])}</b>" if st["rsi_top"] else
+               "• the momentum level is not available today"),
+              f"you would still be <b>{st['best_pct']:+.1f}%</b> below what you paid. Your break-even "
+              f"({m(st['cost'])}) is outside its normal range for now.", "",
+              "🛑 <b>Your clear-out rule says: consider selling all of it.</b> Holding on to wait for break-even "
+              "is waiting for a move bigger than its usual range allows. While this is active, buy signals on "
+              f"{esc(label(t))} fire nothing.", "",
+              "<i>Caveats: the range moves over time, so this is about the coming weeks, not forever; what you "
+              "paid does not change what the stock does next; news and earnings are not in it. Advice only: "
+              "nothing has been sold, and your rules never sell without you.</i>"]
+    png = price_chart(t, full_name(t, o), d, ev, "Consider clearing", "#b71c1c",
+                      f"{st['loss_pct']:+.1f}% vs what you paid", target=st["cost"], target_label="you paid")
+    return "\n".join(lines), png
+
+
 def hedge_messages(rows, state, sess):
     """REAL-TIME split-hedge suggestions and their exits, sized from the secret. Telegram only."""
     out = []
@@ -2273,6 +2390,8 @@ def margin_text(leg, side, st, t):
 
 def fires_settled(t, side, closes, usdsgd, state, day):
     """The only place an order is sized. Telegram only, never written to a file."""
+    if side == "BUY" and ((state.get("clear_out") or {}).get(t) or {}).get("active"):
+        return "nothing: your clear-out rule is active for this one, so buys fire nothing", False
     if H is None:
         return "holdings not loaded, so I can't size this", False
     if OR.shape(H) == "v2":
@@ -2487,7 +2606,12 @@ def main():
         return
     rows, sess, alerts, errs, want_list = res
 
-    outbox = [(n, None) for n in SPLIT_NOTES] + decide(rows, alerts, state, sess)
+    try:
+        clear = clear_out_messages(rows, state, sess)
+    except Exception as e:                     # never stops the alerts
+        print(f"clear-out check failed: {e}", file=sys.stderr)
+        clear = []
+    outbox = [(n, None) for n in SPLIT_NOTES] + clear + decide(rows, alerts, state, sess)
     try:
         outbox += [(m, None) for m in hedge_messages(rows, state, sess)]
     except Exception as e:                     # a hedge check must never stop the alerts

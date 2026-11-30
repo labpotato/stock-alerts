@@ -195,5 +195,20 @@
   },
   "_same_as_note": "Same index, one report: a signal or unusual move on the key is sent under the value (Dongmin 2026-11-25).",
   "touch_alerts": true,
-  "_touch_alerts_note": "Heads-up when a ticker first touches the bottom of its range or momentum 30 (Dongmin 2026-11-26)."
+  "_touch_alerts_note": "Heads-up when a ticker first touches the bottom of its range or momentum 30 (Dongmin 2026-11-26).",
+  "clear_out": {
+    "enabled": true,
+    "tickers": [
+      "NVDA",
+      "GOOGL",
+      "TSLA",
+      "PLTR",
+      "BE",
+      "SPCX",
+      "ANT",
+      "005930.KS",
+      "000660.KS"
+    ]
+  },
+  "_clear_out_note": "Clear-out rule (Dongmin 2026-11-30): a held single stock whose best rebound within its normal range (the top Keltner band, or the price where RSI reaches 70) still leaves it below the average cost gets a 'consider clearing' alert; advice only, never an order; Rule A buys on it fire nothing while active. Costs live in costs.json in the private repo."
 }
