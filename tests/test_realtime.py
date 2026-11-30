@@ -292,3 +292,39 @@ def test_touching_the_bottom_line_or_rsi_30_is_told_once(make_watch):
     # Already under the line at yesterday's close: not a fresh touch.
     o2 = dict(o, d=dict(o["d"], c=[78.0, 77.5, 77.0], lo=79.0, rsi=25.0))
     assert w.touched(o2) == []
+
+
+def _clear_setup(w, m, cost):
+    w.H = {"as_of": "2026-11-29", "tickers": {"NVDA": {"shares": 6, "target_pct": 4, "group": "ai"}}}
+    w.COSTS = {"NVDA": cost} if cost else {}
+    w.CFG["clear_out"] = {"enabled": True, "tickers": ["NVDA"]}
+    d = {"c": [100.0, 98.0, 95.0], "ag": 0.5, "al": 2.0, "lo": 96.0, "hist": None}
+    ev = {"px": 94.0, "up": 110.0, "lo": 96.0, "ma3": 95.7, "rsi": 25.0, "k": "WATCH BUY", "r": "NONE"}
+    return [{"t": "NVDA", "d": d, "ev": ev, "px": 94.0, "sess": "REG"}]
+
+
+def test_clear_out_rule_advises_clearing_when_even_the_top_of_the_range_is_a_loss(make_watch):
+    """30 Nov: if the loss cannot be made back even at the top of the range or at momentum 70, say clear it."""
+    w, m = make_watch(tickers=("QQQ", "NVDA"))
+    rows = _clear_setup(w, m, 150.0)
+    st = w.clear_out_state(rows[0], 150.0)
+    assert round(st["rsi_top"], 2) == round(95 + 13 * (7 / 3 * 2.0 - 0.5), 2)      # 149.17
+    assert st["active"] and st["ceiling"] == max(110.0, st["rsi_top"])
+    state = {"sent": [], "pending": {}, "obs": {}}
+    msgs = w.clear_out_messages(rows, state, "REG")
+    assert len(msgs) == 1 and "CONSIDER CLEARING · NVDA" in msgs[0][0] and "No order" in msgs[0][0]
+    assert "NVDA" in w.CTX["clear"]
+    assert "clear-out rule is active" in w.plan_text("NVDA", "BUY")
+    assert w.clear_out_messages(rows, state, "REG") == []                            # not again the same week
+    # A cost the top of the range can reach: nothing, and the block lifts.
+    assert w.clear_out_messages(_clear_setup(w, m, 105.0), state, "REG") == []
+    assert "NVDA" not in w.CTX["clear"]
+
+
+def test_clear_out_rule_asks_for_the_cost_when_missing_and_the_stock_is_down_hard(make_watch):
+    w, m = make_watch(tickers=("QQQ", "NVDA"))
+    rows = _clear_setup(w, m, None)
+    state = {"sent": [], "pending": {}, "obs": {}}
+    msgs = w.clear_out_messages(rows, state, "REG")
+    assert len(msgs) == 1 and "/holdings NVDA cost" in msgs[0][0]
+    assert w.clear_out_messages(rows, state, "REG") == []                            # asks once a week
