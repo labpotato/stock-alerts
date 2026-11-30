@@ -1,6 +1,6 @@
 {
- "as_of": "2026-11-27",
- "generated_utc": "2026-11-27T22:46:05+00:00",
+ "as_of": "2026-11-30",
+ "generated_utc": "2026-11-30T22:46:22+00:00",
  "fundamentals": [
   {
    "ticker": "BE",
@@ -249,23 +249,11 @@
    "owner": "self",
    "days_to_disclose": 21,
    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035669.pdf"
-  },
-  {
-   "member": "Hon. Daniel Meuser",
-   "district": "PA09",
-   "ticker": "NVDA",
-   "action": "partial sale",
-   "date": "2026-08-31",
-   "filed": "2026-10-14",
-   "amount": "$1,001 - $15,000",
-   "owner": "spouse",
-   "days_to_disclose": 44,
-   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035487.pdf"
   }
  ],
  "notes": {
   "fundamentals": "ok: 6 companies",
-  "congress": "ok: 0 new filings read, 0 trades in watched tickers",
+  "congress": "ok: 2 new filings read, 0 trades in watched tickers",
   "source": "day-trader-skill trader-analyst and trader-pelosi (MIT); public SEC and House Clerk data. Congress trades are disclosed up to 45 days late: public and old, not inside information."
  }
 }
