@@ -2,7 +2,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { answer, dispatchAlerter, dispatchWorkflow, holdingsFor, isAllowed, researchDue } from "./bot.js";
 import { buildList } from "./list.js";
-import { feedCheck, recentNews, runMood, runNews } from "./news.js";
+import { feedCheck, newsDue, recentNews, runMood, runNews } from "./news.js";
 import { enqueuePanel, loadPanel, panelCommand, stepPanel } from "./panel.js";
 import { runPremarket } from "./premarket.js";
 import { holdingsCommand } from "./holdings.js";
@@ -55,8 +55,8 @@ export default {
     return new Response("ok");
   },
 
-  // Every minute (wrangler.toml [triggers]): check the news feeds; every 10th minute also start
-  // one alerter run on GitHub.
+  // Every minute (wrangler.toml [triggers]): every 5th minute check the news feeds; every 10th minute
+  // start one alerter run on GitHub.
   async scheduled(controller, env, ctx) {
     const doFetch = (u, o) => fetch(u, o);
     if (new Date(controller.scheduledTime).getUTCMinutes() % 10 === 0) ctx.waitUntil(dispatchAlerter(env, doFetch));
@@ -66,9 +66,13 @@ export default {
       .catch((e) => console.log("premarket error:", e && e.message)));
     if (env.NEWS_KV && env.NEWS !== "off") {
       const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-      ctx.waitUntil(runNews(env, { fetch: doFetch, client, kv: env.NEWS_KV })
-        .then((r) => { if (r.sent && r.sent.length) console.log("news sent:", r.sent.length); })
-        .catch((e) => console.log("news error:", e && e.message)));
+      // Every NEWS_EVERY_MIN minutes, not every minute: each check that finds a new headline saves its
+      // memory to KV, and the free plan allows 1,000 KV writes a day (Cloudflare warned at 50%, 30 Nov).
+      if (newsDue(controller.scheduledTime, env.NEWS_EVERY_MIN)) {
+        ctx.waitUntil(runNews(env, { fetch: doFetch, client, kv: env.NEWS_KV })
+          .then((r) => { if (r.sent && r.sent.length) console.log("news sent:", r.sent.length); })
+          .catch((e) => console.log("news error:", e && e.message)));
+      }
       ctx.waitUntil(runMood(env, { fetch: doFetch, client, kv: env.NEWS_KV, now: () => controller.scheduledTime })
         .catch((e) => console.log("mood error:", e && e.message)));
       if (env.SNAP_URL && env.PANEL !== "off") {
