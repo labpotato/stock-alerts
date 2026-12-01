@@ -21,3 +21,7 @@ RESEARCH_URL = "https://raw.githubusercontent.com/labpotato/stock-alerts/main/do
 SNAP_URL = "https://raw.githubusercontent.com/labpotato/stock-alerts/main/docs/snapshots.json"
 CONFIG_URL = "https://raw.githubusercontent.com/labpotato/stock-alerts/main/config.json"
 BOARD_URL = "https://raw.githubusercontent.com/labpotato/stock-alerts/main/docs/board.json"
+# Cheaper AI (Dongmin 2026-12-01): news judging, the mood brief and the investor panel run on Haiku.
+# The Q&A (only when he asks) stays on the default model.
+NEWS_MODEL = "claude-haiku-5-5"
+PANEL_MODEL = "claude-haiku-5-5"
