@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-30",
+ "as_of": "2026-12-01",
  "source": "SEC XBRL company facts, Yahoo Finance closes, financial time series and fund holdings; layout from ai-hedge-fund (MIT)",
  "stocks": {
   "VOO": {
@@ -227,7 +227,7 @@
    "name": "Alphabet Inc.",
    "drift": {
     "filed": "2026-10-28",
-    "age_days": 33,
+    "age_days": 34,
     "reaction_pct": -12.71,
     "spy_pct": -1.81,
     "abnormal_pct": -10.9,
@@ -409,7 +409,7 @@
    "name": "NVIDIA CORP",
    "drift": {
     "filed": "2026-11-17",
-    "age_days": 13,
+    "age_days": 14,
     "reaction_pct": -6.51,
     "spy_pct": -3.25,
     "abnormal_pct": -3.25,
@@ -591,7 +591,7 @@
    "name": "Tesla, Inc.",
    "drift": {
     "filed": "2026-10-21",
-    "age_days": 40,
+    "age_days": 41,
     "reaction_pct": -0.4,
     "spy_pct": -1.18,
     "abnormal_pct": 0.78,
@@ -772,7 +772,7 @@
    "name": "Palantir Technologies Inc.",
    "drift": {
     "filed": "2026-11-02",
-    "age_days": 28,
+    "age_days": 29,
     "reaction_pct": -6.74,
     "spy_pct": 1.47,
     "abnormal_pct": -8.21,
@@ -1015,7 +1015,7 @@
    "name": "Bloom Energy Corp",
    "drift": {
     "filed": "2026-10-22",
-    "age_days": 39,
+    "age_days": 40,
     "reaction_pct": -14.51,
     "spy_pct": -1.0,
     "abnormal_pct": -13.51,
@@ -1695,10 +1695,10 @@
    "text": "Company: 005930.KS  |  Figures in KRW\nAll figures below were publicly filed by their filing dates. Treat the most recent filing shown as the present.\nSource: Yahoo Finance quarterly figures (filing dates not given; prices ~45 days after each quarter end).\nFiscal years (KRW), oldest first:\n  FY to 2022-12-31: revenue 302.2T, operating income 43.4T, net income 54.7T, EPS 8,057.00\n  FY to 2023-12-31: revenue 258.9T, operating income 6.6T, net income 14.5T, EPS 2,131.00\n  FY to 2024-12-31: revenue 300.9T, operating income 32.7T, net income 33.6T, EPS 4,950.00\n  FY to 2025-12-31: revenue 333.6T, operating income 43.6T, net income 44.3T, EPS 6,603.00\n\nSummary:\n  Market cap (latest filed): 1,314,472.5B\n  ROE avg: 0.31  |  Net margin avg: 0.33\n  Gross margin trend (latest-oldest): 0.07\n  Book value/share CAGR: n/a\n  Liabilities/equity (latest): 0.29\n\nHistory (trailing-twelve-month periods, newest first):\nperiod | filed | mktcap | P/E | ROE | gross_m | op_m | net_m | L/E | curr | rev_gr | EPS | BVPS | FCF/sh\n2026-09-30 | ? | 1,314,472.5B | 6.17 | 0.35 | 0.64 | 0.46 | 0.36 | 0.29 | 3.10 | n/a | 31,870.57 | 90,645.77 | 29,846.95\n2026-06-30 | ? | 1,602,367.9B | 10.71 | 0.26 | 0.57 | 0.37 | 0.31 | 0.32 | 2.83 | n/a | 25,639.67 | 96,800.66 | 23,780.85",
    "hash": "77a8a730e308deba",
    "name": "005930.KS",
-   "price": 191700.0,
-   "price_date": "2026-11-30",
-   "market_cap_now": 1280408462504100.0,
-   "pe_now": 6.014954544334831
+   "price": 193200.0,
+   "price_date": "2026-12-01",
+   "market_cap_now": 1290427308063600.0,
+   "pe_now": 6.06201991635623
   },
   "000660.KS": {
    "ticker": "000660.KS",
@@ -1754,10 +1754,10 @@
    "text": "Company: 000660.KS  |  Figures in KRW\nAll figures below were publicly filed by their filing dates. Treat the most recent filing shown as the present.\nSource: Yahoo Finance quarterly figures (filing dates not given; prices ~45 days after each quarter end).\nFiscal years (KRW), oldest first:\n  FY to 2022-12-31: revenue 44.6T, operating income 6.8T, net income 2.2T, EPS 3,242.00\n  FY to 2023-12-31: revenue 32.8T, operating income -7.7T, net income -9.1T, EPS -13,244.00\n  FY to 2024-12-31: revenue 66.2T, operating income 23.5T, net income 19.8T, EPS 28,419.00\n  FY to 2025-12-31: revenue 97.1T, operating income 47.2T, net income 42.9T, EPS 60,378.00\n\nSummary:\n  Market cap (latest filed): 813,136.2B\n  ROE avg: 0.61  |  Net margin avg: 0.78\n  Gross margin trend (latest-oldest): 0.05\n  Book value/share CAGR: n/a\n  Liabilities/equity (latest): 0.27\n\nHistory (trailing-twelve-month periods, newest first):\nperiod | filed | mktcap | P/E | ROE | gross_m | op_m | net_m | L/E | curr | rev_gr | EPS | BVPS | FCF/sh\n2026-09-30 | ? | 813,136.2B | 4.30 | 0.61 | 0.82 | 0.75 | 0.70 | 0.27 | 3.11 | n/a | 260,193.97 | 424,915.69 | 168,441.17\n2026-06-30 | ? | 1,170,660.3B | 7.23 | 0.62 | 0.76 | 0.68 | 0.86 | 0.33 | 2.59 | n/a | 227,592.12 | 368,694.57 | 127,069.35",
    "hash": "653a8835c35c1662",
    "name": "000660.KS",
-   "price": 1237000.0,
-   "price_date": "2026-11-30",
-   "market_cap_now": 898079900627000.0,
-   "pe_now": 4.754145544528255
+   "price": 1260000.0,
+   "price_date": "2026-12-01",
+   "market_cap_now": 914778233460000.0,
+   "pe_now": 4.842541136706225
   }
  },
  "errors": {
