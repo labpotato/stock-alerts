@@ -264,3 +264,11 @@ test("filed numbers and Congress trades for the headline's tickers reach Claude"
   assert.match(h.calls[0].messages[0].content, /Facts on file:\n- NVDA last filed quarter/);
   assert.match(h.calls[0].system[0].text, /never present them as inside information/);
 });
+
+test("the news check runs every 5 minutes, keeping KV writes under the free plan's 1,000 a day", async () => {
+  const { newsDue } = await import("../src/news.js");
+  const day = Array.from({ length: 1440 }, (_, i) => Date.parse("2026-12-01T00:00:00Z") + i * 60000);
+  assert.equal(day.filter((t) => newsDue(t)).length, 288);
+  assert.equal(newsDue(Date.parse("2026-12-01T10:05:00Z")), true);
+  assert.equal(newsDue(Date.parse("2026-12-01T10:07:00Z")), false);
+});
