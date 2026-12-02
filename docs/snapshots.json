@@ -6,7 +6,7 @@
    "ticker": "VOO",
    "kind": "etf",
    "periods": [],
-   "text": "Fund: VOO  |  Category: Large Blend\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): AAPL 7.7%, NVDA 7.6%, MSFT 5.9%, AMZN 3.6%, GOOGL 2.5%, AVGO 2.4%, META 2.1%, GOOG 2.0%, LLY 1.7%, TSLA 1.7%\nTop 10 together: 37.3%\nHoldings' valuation (fund-weighted): P/E 23.46 | P/B 5.11 | P/S 3.55 | P/CF 16.36 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: technology 38.2%, financial_services 12.0%, healthcare 10.3%, consumer_cyclical 9.2%, communication_services 8.4%\nFund: expense ratio 0.0%, total assets 1,735.7B, 3-year average return 18.6%, 5-year 11.5%",
+   "text": "Fund: VOO  |  Category: Large Blend\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): AAPL 7.7%, NVDA 7.6%, MSFT 5.9%, AMZN 3.6%, GOOGL 2.5%, AVGO 2.4%, META 2.1%, GOOG 2.0%, LLY 1.7%, TSLA 1.7%\nTop 10 together: 37.3%\nHoldings' valuation (fund-weighted): P/E 23.46 | P/B 5.11 | P/S 3.55 | P/CF 16.36 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: technology 38.2%, financial_services 12.0%, healthcare 10.3%, consumer_cyclical 9.2%, communication_services 8.4%\nFund: expense ratio 0.0%, total assets 1,735.7B, 3-year average return 18.7%, 5-year 12.0%",
    "hash": "5c4d0ce0a7aeba09",
    "holdings": [
     [
@@ -60,7 +60,7 @@
    },
    "pe_now": 23.46,
    "name": "Vanguard S&P 500 ETF",
-   "price": 680.6950073242188,
+   "price": 679.1699829101562,
    "price_date": "2026-12-02"
   },
   "GOOGL": {
@@ -240,10 +240,10 @@
     "until_sessions": 60,
     "fresh": false
    },
-   "price": 293.67529296875,
+   "price": 291.6300048828125,
    "price_date": "2026-12-02",
-   "market_cap_now": 3632176023437.5,
-   "pe_now": 15.410557856532199
+   "market_cap_now": 3606879900390.625,
+   "pe_now": 15.303231734327666
   },
   "NVDA": {
    "ticker": "NVDA",
@@ -422,10 +422,10 @@
     "until_sessions": 60,
     "fresh": false
    },
-   "price": 152.2646942138672,
+   "price": 151.72000122070312,
    "price_date": "2026-12-02",
-   "market_cap_now": 3697748098983.7646,
-   "pe_now": 19.171335909994166
+   "market_cap_now": 3684520229644.7754,
+   "pe_now": 19.10275473039976
   },
   "TSLA": {
    "ticker": "TSLA",
@@ -603,10 +603,10 @@
     "view": "none",
     "fresh": false
    },
-   "price": 423.55999755859375,
+   "price": 424.5899963378906,
    "price_date": "2026-12-02",
-   "market_cap_now": 1499825951354.9805,
-   "pe_now": 466.0739438641953
+   "market_cap_now": 1503473177032.4707,
+   "pe_now": 467.2073266104632
   },
   "PLTR": {
    "ticker": "PLTR",
@@ -785,16 +785,16 @@
     "until_sessions": 60,
     "fresh": false
    },
-   "price": 183.60000610351562,
+   "price": 183.83999633789062,
    "price_date": "2026-12-02",
-   "market_cap_now": 472572829309.99756,
-   "pe_now": 128.79784833358477
+   "market_cap_now": 473190546414.00146,
+   "pe_now": 128.9662046777079
   },
   "SOXX": {
    "ticker": "SOXX",
    "kind": "etf",
    "periods": [],
-   "text": "Fund: SOXX  |  Category: Technology\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): AMD 9.2%, NVDA 8.0%, MU 7.9%, AVGO 7.6%, INTC 6.3%, TXN 5.0%, ADI 5.0%, QCOM 4.2%, MRVL 4.0%, KLAC 3.9%\nTop 10 together: 61.0%\nHoldings' valuation (fund-weighted): P/E 33.27 | P/B 10.45 | P/S 11.78 | P/CF 28.48 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: technology 100.0%\nFund: expense ratio 0.3%, total assets 43.7B, 3-year average return 35.0%, 5-year 19.5%",
+   "text": "Fund: SOXX  |  Category: Technology\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): AMD 9.2%, NVDA 8.0%, MU 7.9%, AVGO 7.6%, INTC 6.3%, TXN 5.0%, ADI 5.0%, QCOM 4.2%, MRVL 4.0%, KLAC 3.9%\nTop 10 together: 61.0%\nHoldings' valuation (fund-weighted): P/E 33.27 | P/B 10.45 | P/S 11.78 | P/CF 28.48 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: technology 100.0%\nFund: expense ratio 0.3%, total assets 43.7B, 3-year average return 37.0%, 5-year 20.9%",
    "hash": "7832430c426cc63f",
    "holdings": [
     [
@@ -848,7 +848,7 @@
    },
    "pe_now": 33.27,
    "name": "iShares Semiconductor ETF",
-   "price": 142.69000244140625,
+   "price": 141.16000366210938,
    "price_date": "2026-12-02"
   },
   "BE": {
@@ -1028,10 +1028,10 @@
     "until_sessions": 60,
     "fresh": false
    },
-   "price": 228.89999389648438,
+   "price": 225.7899932861328,
    "price_date": "2026-12-02",
-   "market_cap_now": 74229750120.69702,
-   "pe_now": 141.9445301945257
+   "market_cap_now": 73221211132.76672,
+   "pe_now": 140.01596930631231
   },
   "AIPO": {
    "ticker": "AIPO",
@@ -1091,14 +1091,14 @@
    },
    "pe_now": 31.54,
    "name": "Defiance AI & Power Infrastructure ETF",
-   "price": 24.030000686645508,
+   "price": 24.0,
    "price_date": "2026-12-02"
   },
   "BOTZ": {
    "ticker": "BOTZ",
    "kind": "etf",
    "periods": [],
-   "text": "Fund: BOTZ  |  Category: Technology\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): ISRG 9.9%, 6861.T 8.7%, 6954.T 8.6%, NVDA 7.8%, ABBN.SW 7.7%, 6273.T 4.7%, 6383.T 3.4%, 300124.SZ 2.9%, CGNX 2.6%, TSLA 2.4%\nTop 10 together: 58.7%\nHoldings' valuation (fund-weighted): P/E 35.26 | P/B 4.43 | P/S 5.36 | P/CF 26.75 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: industrials 50.3%, technology 28.7%, healthcare 13.0%, consumer_cyclical 5.7%, communication_services 2.3%\nFund: expense ratio 0.7%, total assets 3.0B, 3-year average return 6.0%, 5-year -2.7%",
+   "text": "Fund: BOTZ  |  Category: Technology\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): ISRG 9.9%, 6861.T 8.7%, 6954.T 8.6%, NVDA 7.8%, ABBN.SW 7.7%, 6273.T 4.7%, 6383.T 3.4%, 300124.SZ 2.9%, CGNX 2.6%, TSLA 2.4%\nTop 10 together: 58.7%\nHoldings' valuation (fund-weighted): P/E 35.26 | P/B 4.43 | P/S 5.36 | P/CF 26.75 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: industrials 50.3%, technology 28.7%, healthcare 13.0%, consumer_cyclical 5.7%, communication_services 2.3%\nFund: expense ratio 0.7%, total assets 3.0B, 3-year average return 5.3%, 5-year -2.2%",
    "hash": "98233ad5879180f9",
    "holdings": [
     [
@@ -1152,14 +1152,14 @@
    },
    "pe_now": 35.26,
    "name": "Global X Robotics & Artificial Intelligence ETF",
-   "price": 31.149999618530273,
+   "price": 31.170000076293945,
    "price_date": "2026-12-02"
   },
   "XLV": {
    "ticker": "XLV",
    "kind": "etf",
    "periods": [],
-   "text": "Fund: XLV  |  Category: Health\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): LLY 16.9%, JNJ 9.8%, ABBV 7.8%, MRK 5.5%, UNH 5.4%, TMO 3.8%, AMGN 3.7%, GILD 3.1%, ABT 2.7%, PFE 2.6%\nTop 10 together: 61.4%\nHoldings' valuation (fund-weighted): P/E 30.14 | P/B 4.82 | P/S 1.66 | P/CF 17.97 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: healthcare 100.0%\nFund: expense ratio 0.1%, total assets 49.1B, 3-year average return 13.6%, 5-year 8.9%",
+   "text": "Fund: XLV  |  Category: Health\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): LLY 16.9%, JNJ 9.8%, ABBV 7.8%, MRK 5.5%, UNH 5.4%, TMO 3.8%, AMGN 3.7%, GILD 3.1%, ABT 2.7%, PFE 2.6%\nTop 10 together: 61.4%\nHoldings' valuation (fund-weighted): P/E 30.14 | P/B 4.82 | P/S 1.66 | P/CF 17.97 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: healthcare 100.0%\nFund: expense ratio 0.1%, total assets 49.1B, 3-year average return 13.0%, 5-year 8.6%",
    "hash": "4222f729c2ec7400",
    "holdings": [
     [
@@ -1213,14 +1213,14 @@
    },
    "pe_now": 30.14,
    "name": "State Street Health Care Select Sector SPDR ETF",
-   "price": 183.58999633789062,
+   "price": 183.83999633789062,
    "price_date": "2026-12-02"
   },
   "XLF": {
    "ticker": "XLF",
    "kind": "etf",
    "periods": [],
-   "text": "Fund: XLF  |  Category: Financial\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): BRK-B 12.7%, JPM 11.2%, V 8.8%, MA 6.5%, BAC 4.1%, GS 3.3%, WFC 3.2%, MS 2.8%, C 2.6%, AXP 2.1%\nTop 10 together: 57.2%\nHoldings' valuation (fund-weighted): P/E 15.26 | P/B 2.28 | P/S 3.26 | P/CF n/a | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: financial_services 98.2%, technology 1.6%, industrials 0.3%\nFund: expense ratio 0.1%, total assets 53.6B, 3-year average return 18.4%, 5-year 10.3%",
+   "text": "Fund: XLF  |  Category: Financial\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): BRK-B 12.7%, JPM 11.2%, V 8.8%, MA 6.5%, BAC 4.1%, GS 3.3%, WFC 3.2%, MS 2.8%, C 2.6%, AXP 2.1%\nTop 10 together: 57.2%\nHoldings' valuation (fund-weighted): P/E 15.26 | P/B 2.28 | P/S 3.26 | P/CF n/a | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: financial_services 98.2%, technology 1.6%, industrials 0.3%\nFund: expense ratio 0.1%, total assets 53.6B, 3-year average return 18.1%, 5-year 10.5%",
    "hash": "b094150602761991",
    "holdings": [
     [
@@ -1274,14 +1274,14 @@
    },
    "pe_now": 15.26,
    "name": "State Street Financial Select Sector SPDR ETF",
-   "price": 57.36000061035156,
+   "price": 57.209999084472656,
    "price_date": "2026-12-02"
   },
   "ITA": {
    "ticker": "ITA",
    "kind": "etf",
    "periods": [],
-   "text": "Fund: ITA  |  Category: Industrials\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): GE 20.0%, RTX 17.2%, BA 6.8%, LMT 5.7%, NOC 5.1%, GD 4.9%, TDG 4.8%, HWM 4.0%, LHX 4.0%, HONA 3.8%\nTop 10 together: 76.3%\nHoldings' valuation (fund-weighted): P/E 30.89 | P/B 5.67 | P/S 2.83 | P/CF 21.03 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: industrials 100.0%\nFund: expense ratio 0.4%, total assets 12.2B, 3-year average return 22.1%, 5-year 17.8%",
+   "text": "Fund: ITA  |  Category: Industrials\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): GE 20.0%, RTX 17.2%, BA 6.8%, LMT 5.7%, NOC 5.1%, GD 4.9%, TDG 4.8%, HWM 4.0%, LHX 4.0%, HONA 3.8%\nTop 10 together: 76.3%\nHoldings' valuation (fund-weighted): P/E 30.89 | P/B 5.67 | P/S 2.83 | P/CF 21.03 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: industrials 100.0%\nFund: expense ratio 0.4%, total assets 12.2B, 3-year average return 22.1%, 5-year 18.7%",
    "hash": "651f8cac58519c94",
    "holdings": [
     [
@@ -1335,14 +1335,14 @@
    },
    "pe_now": 30.89,
    "name": "iShares U.S. Aerospace & Defense ETF",
-   "price": 72.9000015258789,
+   "price": 72.70999908447266,
    "price_date": "2026-12-02"
   },
   "QQQ": {
    "ticker": "QQQ",
    "kind": "etf",
    "periods": [],
-   "text": "Fund: QQQ  |  Category: Large Growth\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): AAPL 8.2%, NVDA 8.0%, MSFT 6.3%, MU 4.5%, AMZN 4.2%, AMD 3.7%, TSLA 3.4%, META 3.0%, WMT 2.7%, GOOGL 2.7%\nTop 10 together: 46.5%\nHoldings' valuation (fund-weighted): P/E 28.44 | P/B 8.73 | P/S 6.00 | P/CF 22.32 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: technology 58.0%, communication_services 11.1%, consumer_cyclical 11.0%, consumer_defensive 6.8%, industrials 5.3%\nFund: expense ratio 0.2%, total assets 463.8B, 3-year average return 19.8%, 5-year 11.5%",
+   "text": "Fund: QQQ  |  Category: Large Growth\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): AAPL 8.2%, NVDA 8.0%, MSFT 6.3%, MU 4.5%, AMZN 4.2%, AMD 3.7%, TSLA 3.4%, META 3.0%, WMT 2.7%, GOOGL 2.7%\nTop 10 together: 46.5%\nHoldings' valuation (fund-weighted): P/E 28.44 | P/B 8.73 | P/S 6.00 | P/CF 22.32 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: technology 58.0%, communication_services 11.1%, consumer_cyclical 11.0%, consumer_defensive 6.8%, industrials 5.3%\nFund: expense ratio 0.2%, total assets 463.8B, 3-year average return 20.4%, 5-year 12.3%",
    "hash": "ef36e3dad0734eb5",
    "holdings": [
     [
@@ -1396,14 +1396,14 @@
    },
    "pe_now": 28.44,
    "name": "Invesco QQQ Trust",
-   "price": 668.2901000976562,
+   "price": 666.260009765625,
    "price_date": "2026-12-02"
   },
   "XLB": {
    "ticker": "XLB",
    "kind": "etf",
    "periods": [],
-   "text": "Fund: XLB  |  Category: Natural Resources\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): LIN 12.8%, NEM 6.1%, VMC 5.1%, ECL 5.1%, APD 4.9%, MLM 4.9%, FCX 4.9%, NUE 4.8%, STLD 4.8%, SHW 4.7%\nTop 10 together: 58.1%\nHoldings' valuation (fund-weighted): P/E 21.94 | P/B 2.74 | P/S 1.71 | P/CF 11.91 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: basic_materials 82.3%, consumer_cyclical 17.7%\nFund: expense ratio 0.1%, total assets 8.4B, 3-year average return 10.0%, 5-year 6.2%",
+   "text": "Fund: XLB  |  Category: Natural Resources\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): LIN 12.8%, NEM 6.1%, VMC 5.1%, ECL 5.1%, APD 4.9%, MLM 4.9%, FCX 4.9%, NUE 4.8%, STLD 4.8%, SHW 4.7%\nTop 10 together: 58.1%\nHoldings' valuation (fund-weighted): P/E 21.94 | P/B 2.74 | P/S 1.71 | P/CF 11.91 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: basic_materials 82.3%, consumer_cyclical 17.7%\nFund: expense ratio 0.1%, total assets 8.4B, 3-year average return 9.5%, 5-year 6.4%",
    "hash": "ba93e523c0166e88",
    "holdings": [
     [
@@ -1457,14 +1457,14 @@
    },
    "pe_now": 21.94,
    "name": "State Street Materials Select Sector SPDR ETF",
-   "price": 51.63290023803711,
+   "price": 51.560001373291016,
    "price_date": "2026-12-02"
   },
   "XLP": {
    "ticker": "XLP",
    "kind": "etf",
    "periods": [],
-   "text": "Fund: XLP  |  Category: Consumer Defensive\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): WMT 11.1%, COST 9.1%, PG 7.6%, KO 7.4%, PM 6.6%, MO 4.7%, CL 4.4%, MDLZ 4.3%, PEP 4.1%, TGT 4.0%\nTop 10 together: 63.3%\nHoldings' valuation (fund-weighted): P/E 24.06 | P/B 4.52 | P/S 1.32 | P/CF 14.38 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: consumer_defensive 97.0%, financial_services 1.5%, consumer_cyclical 1.5%\nFund: expense ratio 0.1%, total assets 15.0B, 3-year average return 11.9%, 5-year 8.2%",
+   "text": "Fund: XLP  |  Category: Consumer Defensive\nThis is an exchange-traded fund, not a single company. Judge it as one business made of its holdings: the quality, growth and price of what it owns, and how concentrated it is.\n\nTop holdings (share of the fund): WMT 11.1%, COST 9.1%, PG 7.6%, KO 7.4%, PM 6.6%, MO 4.7%, CL 4.4%, MDLZ 4.3%, PEP 4.1%, TGT 4.0%\nTop 10 together: 63.3%\nHoldings' valuation (fund-weighted): P/E 24.06 | P/B 4.52 | P/S 1.32 | P/CF 14.38 | median market cap n/a\nHoldings' 3-year earnings growth: n/a\nSectors: consumer_defensive 97.0%, financial_services 1.5%, consumer_cyclical 1.5%\nFund: expense ratio 0.1%, total assets 15.0B, 3-year average return 11.4%, 5-year 8.1%",
    "hash": "29d5b02411faf321",
    "holdings": [
     [
@@ -1518,7 +1518,7 @@
    },
    "pe_now": 24.06,
    "name": "State Street Consumer Staples Select Sector SPDR ETF",
-   "price": 91.75,
+   "price": 91.66999816894531,
    "price_date": "2026-12-02"
   },
   "IQQ": {
@@ -1579,7 +1579,7 @@
    },
    "pe_now": 28.47,
    "name": "iShares Nasdaq 100 ETF",
-   "price": 22.620100021362305,
+   "price": 22.549999237060547,
    "price_date": "2026-12-02"
   },
   "SPCX": {
@@ -1636,9 +1636,9 @@
    "text": "Company: SPCX\nAll figures below were publicly filed by their filing dates. Treat the most recent filing shown as the present.\nSource: Yahoo Finance quarterly figures (filing dates not given; prices ~45 days after each quarter end).\nFiscal years (USD), oldest first:\n  FY to 2023-12-31: revenue 10.4B, operating income 0.5B, net income -4.6B, EPS -0.44\n  FY to 2024-12-31: revenue 14.0B, operating income 0.7B, net income 0.0B, EPS 0.00\n  FY to 2025-12-31: revenue 18.7B, operating income -2.1B, net income -4.9B, EPS -0.51\n\nSummary:\n  Market cap (latest filed): 1,713.6B\n  ROE avg: -0.04  |  Net margin avg: -0.23\n  Gross margin trend (latest-oldest): 0.05\n  Book value/share CAGR: n/a\n  Liabilities/equity (latest): 0.44\n\nHistory (trailing-twelve-month periods, newest first):\nperiod | filed | mktcap | P/E | ROE | gross_m | op_m | net_m | L/E | curr | rev_gr | EPS | BVPS | FCF/sh\n2026-09-30 | ? | 1,713.6B | n/a | -0.02 | 0.57 | -0.02 | -0.09 | 0.44 | 3.08 | n/a | -0.23 | 14.17 | -3.22\n2026-06-30 | ? | 821.0B | n/a | -0.07 | 0.52 | -0.15 | -0.36 | 0.52 | 5.12 | n/a | -1.42 | 21.70 | -5.69",
    "hash": "fc25afe15d9749f6",
    "name": "SPCX",
-   "price": 138.33999633789062,
+   "price": 139.8699951171875,
    "price_date": "2026-12-02",
-   "market_cap_now": 1725791454315.1855,
+   "market_cap_now": 1744878189086.914,
    "pe_now": null
   }
  },
