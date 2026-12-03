@@ -1,0 +1,42 @@
+name: Bot health check
+# Manual diagnosis of the Telegram bot (Dongmin 3 Dec: "why isn't this working?"). Prints status codes
+# and error types only; no secret, chat text or holdings is printed.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Telegram webhook
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+        run: |
+          curl -s --retry 3 "https://api.telegram.org/bot${TG_TOKEN}/getWebhookInfo" | python3 -c "
+          import json,sys,datetime as dt
+          r=json.load(sys.stdin).get('result',{})
+          u=r.get('url','')
+          print('webhook set:', bool(u), '| host:', u.split('/')[2] if u else '-')
+          print('pending updates:', r.get('pending_update_count'))
+          e=r.get('last_error_date')
+          print('last error:', dt.datetime.utcfromtimestamp(e).isoformat()+'Z' if e else 'none', '|', r.get('last_error_message','-'))"
+      - name: Worker reachable
+        run: |
+          for p in /panel /feeds; do
+            printf '%s -> ' "$p"; curl -s -o /dev/null -w '%{http_code}\n' --max-time 20 "https://stock-alerts-bot.bdongmin10.workers.dev$p"
+          done
+      - name: Claude API key
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          for m in claude-opus-5-5 claude-haiku-5-5; do
+            code=$(curl -s -o out.json -w '%{http_code}' https://api.anthropic.com/v1/messages \
+              -H "x-api-key: ${ANTHROPIC_API_KEY}" -H "anthropic-version: 2023-06-01" -H "content-type: application/json" \
+              -d "{\"model\":\"$m\",\"max_tokens\":16,\"messages\":[{\"role\":\"user\",\"content\":\"Say ok\"}]}")
+            printf '%s -> HTTP %s ' "$m" "$code"
+            python3 -c "import json;d=json.load(open('out.json'));e=d.get('error') or {};print(e.get('type','ok'), '|', (e.get('message') or '')[:160])"
+          done
+          rm -f out.json
