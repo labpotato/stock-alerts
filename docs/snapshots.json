@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-02",
+ "as_of": "2026-12-03",
  "source": "SEC XBRL company facts, Yahoo Finance closes, financial time series and fund holdings; layout from ai-hedge-fund (MIT)",
  "stocks": {
   "VOO": {
@@ -60,8 +60,8 @@
    },
    "pe_now": 23.46,
    "name": "Vanguard S&P 500 ETF",
-   "price": 679.1699829101562,
-   "price_date": "2026-12-02"
+   "price": 679.47998046875,
+   "price_date": "2026-12-03"
   },
   "GOOGL": {
    "ticker": "GOOGL",
@@ -227,7 +227,7 @@
    "name": "Alphabet Inc.",
    "drift": {
     "filed": "2026-10-28",
-    "age_days": 35,
+    "age_days": 36,
     "reaction_pct": -12.71,
     "spy_pct": -1.81,
     "abnormal_pct": -10.9,
@@ -240,10 +240,10 @@
     "until_sessions": 60,
     "fresh": false
    },
-   "price": 291.6300048828125,
-   "price_date": "2026-12-02",
-   "market_cap_now": 3606879900390.625,
-   "pe_now": 15.303231734327666
+   "price": 291.7099914550781,
+   "price_date": "2026-12-03",
+   "market_cap_now": 3607869174316.4062,
+   "pe_now": 15.307429015233337
   },
   "NVDA": {
    "ticker": "NVDA",
@@ -409,7 +409,7 @@
    "name": "NVIDIA CORP",
    "drift": {
     "filed": "2026-11-17",
-    "age_days": 15,
+    "age_days": 16,
     "reaction_pct": -6.51,
     "spy_pct": -3.25,
     "abnormal_pct": -3.25,
@@ -422,10 +422,10 @@
     "until_sessions": 60,
     "fresh": false
    },
-   "price": 151.72000122070312,
-   "price_date": "2026-12-02",
-   "market_cap_now": 3684520229644.7754,
-   "pe_now": 19.10275473039976
+   "price": 150.57000732421875,
+   "price_date": "2026-12-03",
+   "market_cap_now": 3656592627868.6523,
+   "pe_now": 18.957961353328525
   },
   "TSLA": {
    "ticker": "TSLA",
@@ -591,7 +591,7 @@
    "name": "Tesla, Inc.",
    "drift": {
     "filed": "2026-10-21",
-    "age_days": 42,
+    "age_days": 43,
     "reaction_pct": -0.4,
     "spy_pct": -1.18,
     "abnormal_pct": 0.78,
@@ -603,10 +603,10 @@
     "view": "none",
     "fresh": false
    },
-   "price": 424.5899963378906,
-   "price_date": "2026-12-02",
-   "market_cap_now": 1503473177032.4707,
-   "pe_now": 467.2073266104632
+   "price": 424.760009765625,
+   "price_date": "2026-12-03",
+   "market_cap_now": 1504075194580.0781,
+   "pe_now": 467.39440477939036
   },
   "PLTR": {
    "ticker": "PLTR",
@@ -772,7 +772,7 @@
    "name": "Palantir Technologies Inc.",
    "drift": {
     "filed": "2026-11-02",
-    "age_days": 30,
+    "age_days": 31,
     "reaction_pct": -6.74,
     "spy_pct": 1.47,
     "abnormal_pct": -8.21,
@@ -785,10 +785,10 @@
     "until_sessions": 60,
     "fresh": false
    },
-   "price": 183.83999633789062,
-   "price_date": "2026-12-02",
-   "market_cap_now": 473190546414.00146,
-   "pe_now": 128.9662046777079
+   "price": 181.77000427246094,
+   "price_date": "2026-12-03",
+   "market_cap_now": 467862540016.9983,
+   "pe_now": 127.51407768842763
   },
   "SOXX": {
    "ticker": "SOXX",
@@ -848,8 +848,8 @@
    },
    "pe_now": 33.27,
    "name": "iShares Semiconductor ETF",
-   "price": 141.16000366210938,
-   "price_date": "2026-12-02"
+   "price": 147.3000030517578,
+   "price_date": "2026-12-03"
   },
   "BE": {
    "ticker": "BE",
@@ -1015,7 +1015,7 @@
    "name": "Bloom Energy Corp",
    "drift": {
     "filed": "2026-10-22",
-    "age_days": 41,
+    "age_days": 42,
     "reaction_pct": -14.51,
     "spy_pct": -1.0,
     "abnormal_pct": -13.51,
@@ -1028,10 +1028,10 @@
     "until_sessions": 60,
     "fresh": false
    },
-   "price": 225.7899932861328,
-   "price_date": "2026-12-02",
-   "market_cap_now": 73221211132.76672,
-   "pe_now": 140.01596930631231
+   "price": 227.17999267578125,
+   "price_date": "2026-12-03",
+   "market_cap_now": 73671972644.83643,
+   "pe_now": 140.8779300559642
   },
   "AIPO": {
    "ticker": "AIPO",
@@ -1091,8 +1091,8 @@
    },
    "pe_now": 31.54,
    "name": "Defiance AI & Power Infrastructure ETF",
-   "price": 24.0,
-   "price_date": "2026-12-02"
+   "price": 24.3799991607666,
+   "price_date": "2026-12-03"
   },
   "BOTZ": {
    "ticker": "BOTZ",
@@ -1152,8 +1152,8 @@
    },
    "pe_now": 35.26,
    "name": "Global X Robotics & Artificial Intelligence ETF",
-   "price": 31.170000076293945,
-   "price_date": "2026-12-02"
+   "price": 31.440000534057617,
+   "price_date": "2026-12-03"
   },
   "XLV": {
    "ticker": "XLV",
@@ -1213,8 +1213,8 @@
    },
    "pe_now": 30.14,
    "name": "State Street Health Care Select Sector SPDR ETF",
-   "price": 183.83999633789062,
-   "price_date": "2026-12-02"
+   "price": 182.52000427246094,
+   "price_date": "2026-12-03"
   },
   "XLF": {
    "ticker": "XLF",
@@ -1274,8 +1274,8 @@
    },
    "pe_now": 15.26,
    "name": "State Street Financial Select Sector SPDR ETF",
-   "price": 57.209999084472656,
-   "price_date": "2026-12-02"
+   "price": 56.599998474121094,
+   "price_date": "2026-12-03"
   },
   "ITA": {
    "ticker": "ITA",
@@ -1335,8 +1335,8 @@
    },
    "pe_now": 30.89,
    "name": "iShares U.S. Aerospace & Defense ETF",
-   "price": 72.70999908447266,
-   "price_date": "2026-12-02"
+   "price": 73.73999786376953,
+   "price_date": "2026-12-03"
   },
   "QQQ": {
    "ticker": "QQQ",
@@ -1396,8 +1396,8 @@
    },
    "pe_now": 28.44,
    "name": "Invesco QQQ Trust",
-   "price": 666.260009765625,
-   "price_date": "2026-12-02"
+   "price": 672.1599731445312,
+   "price_date": "2026-12-03"
   },
   "XLB": {
    "ticker": "XLB",
@@ -1457,8 +1457,8 @@
    },
    "pe_now": 21.94,
    "name": "State Street Materials Select Sector SPDR ETF",
-   "price": 51.560001373291016,
-   "price_date": "2026-12-02"
+   "price": 52.20000076293945,
+   "price_date": "2026-12-03"
   },
   "XLP": {
    "ticker": "XLP",
@@ -1518,8 +1518,8 @@
    },
    "pe_now": 24.06,
    "name": "State Street Consumer Staples Select Sector SPDR ETF",
-   "price": 91.66999816894531,
-   "price_date": "2026-12-02"
+   "price": 91.69999694824219,
+   "price_date": "2026-12-03"
   },
   "IQQ": {
    "ticker": "IQQ",
@@ -1579,70 +1579,12 @@
    },
    "pe_now": 28.47,
    "name": "iShares Nasdaq 100 ETF",
-   "price": 22.549999237060547,
-   "price_date": "2026-12-02"
-  },
-  "SPCX": {
-   "ticker": "SPCX",
-   "sector": null,
-   "periods": [
-    {
-     "period": "2026-09-30",
-     "filed": null,
-     "market_cap": 1713566007614.1357,
-     "pe": null,
-     "roe": -0.016213341781317885,
-     "gross_m": 0.5673626064975189,
-     "op_m": -0.020285241706456947,
-     "net_m": -0.08944231189339326,
-     "de": 0.43716622918175235,
-     "current": 3.0843362453418046,
-     "rev_growth": null,
-     "eps": -0.22973947895791583,
-     "bvps": 14.169779559118236,
-     "fcf_ps": -3.218997995991984,
-     "shares": 12475000000.0,
-     "net_income_ttm": -2866000000.0
-    },
-    {
-     "period": "2026-06-30",
-     "filed": null,
-     "market_cap": 820960000000.0,
-     "pe": null,
-     "roe": -0.06542790668427341,
-     "gross_m": 0.518746745356709,
-     "op_m": -0.14923624370768965,
-     "net_m": -0.36122201006769655,
-     "de": 0.5152015343017041,
-     "current": 5.115377331692074,
-     "rev_growth": null,
-     "eps": -1.4195088676671215,
-     "bvps": 21.695770804911323,
-     "fcf_ps": -5.690825375170532,
-     "shares": 5864000000.0,
-     "net_income_ttm": -8324000000.0
-    }
-   ],
-   "kind": "company",
-   "currency": "USD",
-   "note": "Source: Yahoo Finance quarterly figures (filing dates not given; prices ~45 days after each quarter end).\nFiscal years (USD), oldest first:\n  FY to 2023-12-31: revenue 10.4B, operating income 0.5B, net income -4.6B, EPS -0.44\n  FY to 2024-12-31: revenue 14.0B, operating income 0.7B, net income 0.0B, EPS 0.00\n  FY to 2025-12-31: revenue 18.7B, operating income -2.1B, net income -4.9B, EPS -0.51",
-   "roe_avg": -0.040820624232795644,
-   "net_margin_avg": -0.2253321609805449,
-   "gross_margin_trend": 0.04861586114080996,
-   "bvps_cagr": null,
-   "debt_to_equity_latest": 0.43716622918175235,
-   "market_cap_latest": 1713566007614.1357,
-   "eps_growth_yoy": null,
-   "text": "Company: SPCX\nAll figures below were publicly filed by their filing dates. Treat the most recent filing shown as the present.\nSource: Yahoo Finance quarterly figures (filing dates not given; prices ~45 days after each quarter end).\nFiscal years (USD), oldest first:\n  FY to 2023-12-31: revenue 10.4B, operating income 0.5B, net income -4.6B, EPS -0.44\n  FY to 2024-12-31: revenue 14.0B, operating income 0.7B, net income 0.0B, EPS 0.00\n  FY to 2025-12-31: revenue 18.7B, operating income -2.1B, net income -4.9B, EPS -0.51\n\nSummary:\n  Market cap (latest filed): 1,713.6B\n  ROE avg: -0.04  |  Net margin avg: -0.23\n  Gross margin trend (latest-oldest): 0.05\n  Book value/share CAGR: n/a\n  Liabilities/equity (latest): 0.44\n\nHistory (trailing-twelve-month periods, newest first):\nperiod | filed | mktcap | P/E | ROE | gross_m | op_m | net_m | L/E | curr | rev_gr | EPS | BVPS | FCF/sh\n2026-09-30 | ? | 1,713.6B | n/a | -0.02 | 0.57 | -0.02 | -0.09 | 0.44 | 3.08 | n/a | -0.23 | 14.17 | -3.22\n2026-06-30 | ? | 821.0B | n/a | -0.07 | 0.52 | -0.15 | -0.36 | 0.52 | 5.12 | n/a | -1.42 | 21.70 | -5.69",
-   "hash": "fc25afe15d9749f6",
-   "name": "SPCX",
-   "price": 139.8699951171875,
-   "price_date": "2026-12-02",
-   "market_cap_now": 1744878189086.914,
-   "pe_now": null
+   "price": 22.75,
+   "price_date": "2026-12-03"
   }
  },
  "errors": {
+  "SPCX": "ValueError: no company financials or fund holdings found",
   "ANT": "ValueError: no company financials or fund holdings found",
   "005930.KS": "ValueError: no company financials or fund holdings found",
   "000660.KS": "ValueError: no company financials or fund holdings found"

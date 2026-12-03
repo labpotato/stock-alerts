@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-02",
- "generated_utc": "2026-12-02T22:46:10+00:00",
+ "as_of": "2026-12-03",
+ "generated_utc": "2026-12-03T21:47:39+00:00",
  "fundamentals": [
   {
    "ticker": "BE",
@@ -265,7 +265,7 @@
  ],
  "notes": {
   "fundamentals": "ok: 6 companies",
-  "congress": "ok: 0 new filings read, 0 trades in watched tickers",
+  "congress": "ok: 1 new filings read, 0 trades in watched tickers",
   "source": "day-trader-skill trader-analyst and trader-pelosi (MIT); public SEC and House Clerk data. Congress trades are disclosed up to 45 days late: public and old, not inside information."
  }
 }
