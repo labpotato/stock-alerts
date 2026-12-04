@@ -33,3 +33,15 @@ test("sends the list and the panel once a day", async () => {
   assert.equal((await runPremarket(env, deps)).sent, false);
   assert.equal(sent.length, 2);
 });
+
+test("alerts and news: every 20 minutes while the US market is open, otherwise hourly", async () => {
+  const { cadenceDue } = await import("../src/premarket.js");
+  const day = (iso) => Array.from({ length: 1440 }, (_, i) => Date.parse(iso) + i * 60000).filter(cadenceDue);
+  const fri = day("2026-12-04T00:00:00Z");                     // a trading Friday, New York on EST (UTC-5)
+  const hm = (t) => new Date(t).toISOString().slice(11, 16);
+  assert.ok(fri.map(hm).includes("14:30") && fri.map(hm).includes("14:40") && fri.map(hm).includes("21:00"));
+  assert.ok(!fri.map(hm).includes("14:20") && !fri.map(hm).includes("21:20"));   // 09:20 and 16:20 New York
+  assert.equal(fri.length, 24 + 14);                           // 24 hourly + 09:30, 09:40 and the :20/:40s to 15:40
+  assert.equal(day("2026-12-05T00:00:00Z").length, 24);        // Saturday: hourly only
+  assert.equal(day("2026-11-26T00:00:00Z").length, 24);        // Thanksgiving: hourly only
+});

@@ -2,9 +2,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { answer, dispatchAlerter, dispatchWorkflow, holdingsFor, isAllowed, researchDue } from "./bot.js";
 import { buildList } from "./list.js";
-import { feedCheck, newsDue, recentNews, runMood, runNews } from "./news.js";
+import { feedCheck, recentNews, runMood, runNews } from "./news.js";
 import { enqueuePanel, loadPanel, panelCommand, stepPanel } from "./panel.js";
-import { runPremarket } from "./premarket.js";
+import { cadenceDue, runPremarket } from "./premarket.js";
 import { holdingsCommand } from "./holdings.js";
 
 export default {
@@ -55,11 +55,12 @@ export default {
     return new Response("ok");
   },
 
-  // Every minute (wrangler.toml [triggers]): on the hour, check the news feeds and start one alerter
-  // run on GitHub (hourly, Dongmin 4 Dec).
+  // Every minute (wrangler.toml [triggers]): every 20 minutes while the US market is open, otherwise on
+  // the hour, check the news feeds and start one alerter run on GitHub (Dongmin 4 Dec).
   async scheduled(controller, env, ctx) {
     const doFetch = (u, o) => fetch(u, o);
-    if (new Date(controller.scheduledTime).getUTCMinutes() === 0) ctx.waitUntil(dispatchAlerter(env, doFetch));   // hourly (Dongmin 4 Dec)
+    const due = cadenceDue(controller.scheduledTime);       // every 20 min while the US market is open, else hourly
+    if (due) ctx.waitUntil(dispatchAlerter(env, doFetch));
     if (researchDue(controller.scheduledTime)) ctx.waitUntil(dispatchWorkflow(env, doFetch, "research.yml"));
     ctx.waitUntil(runPremarket(env, { fetch: doFetch, holdingsFor, now: () => controller.scheduledTime })
       .then((r) => { if (r.sent) console.log("premarket sent", r.day); })
@@ -68,7 +69,7 @@ export default {
       const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
       // Every NEWS_EVERY_MIN minutes, not every minute: each check that finds a new headline saves its
       // memory to KV, and the free plan allows 1,000 KV writes a day (Cloudflare warned at 50%, 30 Nov).
-      if (newsDue(controller.scheduledTime, env.NEWS_EVERY_MIN)) {
+      if (due) {
         ctx.waitUntil(runNews(env, { fetch: doFetch, client, kv: env.NEWS_KV })
           .then((r) => { if (r.sent && r.sent.length) console.log("news sent:", r.sent.length); })
           .catch((e) => console.log("news error:", e && e.message)));

@@ -12,6 +12,17 @@ export const NYSE_HOLIDAYS = new Set([
   "2027-09-06", "2027-11-25", "2027-12-24",
 ]);
 
+/** True on the minutes when the alerter and the news check run (Dongmin 4 Dec): every 20 minutes
+ *  while the US market is open (09:30, then :00/:20/:40 to 16:00 New York, trading days), otherwise
+ *  once an hour on the hour. */
+export function cadenceDue(t) {
+  const c = nyClock(t);
+  const [h, m] = c.hm.split(":").map(Number);
+  const open = !["Sat", "Sun"].includes(c.wd) && !NYSE_HOLIDAYS.has(c.day) && (h * 60 + m) >= 570 && (h * 60 + m) <= 960;
+  if (open) return m % 20 === 0 || c.hm === "09:30";
+  return new Date(t).getUTCMinutes() === 0;
+}
+
 export function nyClock(t) {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
     timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
