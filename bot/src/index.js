@@ -55,11 +55,11 @@ export default {
     return new Response("ok");
   },
 
-  // Every minute (wrangler.toml [triggers]): every 5th minute check the news feeds; every 10th minute
-  // start one alerter run on GitHub.
+  // Every minute (wrangler.toml [triggers]): on the hour, check the news feeds and start one alerter
+  // run on GitHub (hourly, Dongmin 4 Dec).
   async scheduled(controller, env, ctx) {
     const doFetch = (u, o) => fetch(u, o);
-    if (new Date(controller.scheduledTime).getUTCMinutes() % 10 === 0) ctx.waitUntil(dispatchAlerter(env, doFetch));
+    if (new Date(controller.scheduledTime).getUTCMinutes() === 0) ctx.waitUntil(dispatchAlerter(env, doFetch));   // hourly (Dongmin 4 Dec)
     if (researchDue(controller.scheduledTime)) ctx.waitUntil(dispatchWorkflow(env, doFetch, "research.yml"));
     ctx.waitUntil(runPremarket(env, { fetch: doFetch, holdingsFor, now: () => controller.scheduledTime })
       .then((r) => { if (r.sent) console.log("premarket sent", r.day); })

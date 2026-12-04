@@ -145,7 +145,7 @@ export async function holdingsCommand(env, deps, text) {
         : `⚠️ The save failed (GitHub ${r.status}). Nothing was changed; try /confirm again in a minute.`];
     }
     await kv.delete(PENDING_KEY);
-    return [`✅ Saved${hasHoldings(p.ch) ? `, as of ${p.day}` : ""}. I use it from now; the alerter from its next run (within 10 minutes).` +
+    return [`✅ Saved${hasHoldings(p.ch) ? `, as of ${p.day}` : ""}. I use it from now; the alerter from its next run (within the hour).` +
       (hasHoldings(p.ch) ? "\n\n<i>The scheduled email reads its own holdings doc in Cowork, so update that too if the email should match.</i>" : "")];
   }
   if (!/^\/holdings\b/i.test(text)) return null;

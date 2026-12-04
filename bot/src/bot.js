@@ -23,7 +23,7 @@ What you know
 His rules (the same ones both his systems use)
 - Two measures per ticker. Price range (Keltner): EMA20 of close plus or minus 2 x ATR14. BUY when the 3-day average price climbs back above the bottom of the range after being at or below it, and the 3-day average is itself higher than at the last close (a range bottom that falls under a falling price is not a BUY); SELL when the close falls back inside after being above the top. Momentum (RSI14): BUY when it climbs back over 30 from below; SELL when it drops back under 70 from above.
 - Both measures saying the same side within 3 sessions = STRONG. Opposite sides on the same day = CONFLICT, which fires nothing.
-- REAL-TIME alerts (every ~10 minutes, pre-market and after hours included) apply the daily rule at the live price against yesterday's close: 'if it closed here'. They are early warnings. The evening check after the US close (CONFIRMED / FADED / CLOSE SIGNAL) and his post-close email are the official record, and only a signal at the close fires an order.
+- REAL-TIME alerts (every hour, on the hour, pre-market and after hours included) apply the daily rule at the live price against yesterday's close: 'if it closed here'. They are early warnings. The evening check after the US close (CONFIRMED / FADED / CLOSE SIGNAL) and his post-close email are the official record, and only a signal at the close fires an order.
 - KNIFE-EDGE: a signal decided by under 0.05% of the band or 0.3 momentum points; a tiny move would flip it.
 - Order gate: a BUY fires only if the ticker is under its target and, for AI-group names (GOOGL, NVDA, SOXX, TSLA, PLTR, BE, AIPO, BOTZ, IQQ), only while the AI group is at or under 30% of the book. A SELL fires only if over target. A SELL on an under-target name fires nothing and pauses adds. Orders under $200 are within band. IQQ never arms an order. Buys are paid from cash first (the cash figure includes his USD money-market fund), then SGOV down to its 8% floor.
 - Currency pairs follow the same two measures. Explain them as which money to change into which.
@@ -275,7 +275,7 @@ export async function answer(env, msg, deps) {
 
 // ---------------------------------------------------------------- alerter heartbeat
 // GitHub's own schedule is best-effort and dropped most runs (7 in 2 days instead of ~300),
-// so this Worker's cron starts the alerter every 10 minutes through workflow_dispatch instead.
+// so this Worker's cron starts the alerter every hour through workflow_dispatch instead.
 export async function dispatchAlerter(env, doFetch) {
   return dispatchWorkflow(env, doFetch, "alert.yml", { mode: "poll" });
 }

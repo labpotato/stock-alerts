@@ -866,7 +866,7 @@ def signal_message(o, side, legs, earlier, sess, held=False):
         lines.append("<i>This is an extended-hours price. Fewer people trade outside normal hours, "
                      "so prices can jump around more.</i>")
     if held:
-        lines.append("<i>Checked on two readings 10 minutes apart, to rule out a one-off odd trade.</i>")
+        lines.append("<i>Checked on two readings an hour apart, to rule out a one-off odd trade.</i>")
     lines += algo_lines(t, side, ev, ref) + [""]
     plines = panel_lines(t, side)
     if plines:

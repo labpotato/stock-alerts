@@ -151,7 +151,7 @@ Needs the `SEC_USER_AGENT` secret ("Name email"), which the SEC requires.
 
 | | REAL-TIME alert | Evening check |
 |---|---|---|
-| When | every ~10 minutes: pre-market, market hours, after hours | once per trading day, after 16:15 New York time |
+| When | every hour: pre-market, market hours, after hours | once per trading day, after 16:15 New York time |
 | Prices | live, including pre- and post-market | settled daily bars and the official close only |
 | A signal is | a cross from yesterday's close to the live price | a cross from yesterday's close to today's close |
 | Label | "REAL-TIME, pre-market / market open / after hours" | ✅ CONFIRMED at close · ⚠️ FADED by close · 🔔 CLOSE SIGNAL (not seen intraday) · ⚖️ CONFLICT at close |
@@ -182,7 +182,7 @@ currencies move far less than stocks.
 ## Staying on around the clock
 
 GitHub's own schedule is best-effort and in practice dropped most runs (7 in two days instead of
-about 300). So the bot's Cloudflare Worker has a timer that starts the alerter every 10 minutes
+about 300). So the bot's Cloudflare Worker has a timer that starts the alerter every hour
 through GitHub's on-demand trigger, which is reliable. It needs one more repository secret,
 `GH_DISPATCH_TOKEN`: a fine-grained GitHub token for this repository only, with "Actions: Read and
 write". The GitHub schedule stays as a fallback; extra runs are harmless because alerts never repeat.
@@ -193,7 +193,7 @@ open. The Korean listings are information only: they alert, but never arm an ord
 
 ## Coverage
 
-Runs every 10 minutes, around the clock. The job asks Yahoo which session is live and exits after a
+Runs every hour, around the clock. The job asks Yahoo which session is live and exits after a
 single request when US markets are shut, so a closed-market run costs almost nothing. Pre-market
 (04:00 ET) and after-hours (to 20:00 ET) are covered, because those are tradeable.
 
@@ -202,7 +202,7 @@ Liquid names alert on the first reading that crosses, in every session. For the 
 side of the line, so one odd print cannot trigger an alert; an implausible print is discarded outright.
 Each ticker alerts at most once per side per day.
 
-Readings are about 10 minutes apart (GitHub's schedule can slip to 15–20), so a cross that happens and
+Readings are an hour apart, so a cross that happens and
 reverses between two readings is not seen.
 
 ## Secrets (Settings → Secrets and variables → Actions)
