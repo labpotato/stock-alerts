@@ -6,10 +6,10 @@
 // handled, today's count) lives in one Workers KV key; without the NEWS_KV binding news is off.
 
 export const NEWS_MODEL = "claude-opus-5-5";   // override with the NEWS_MODEL var (e.g. claude-haiku-5-5)
-export const NEWS_EVERY_MIN = 5;              // the news check runs every 5 minutes (KV free tier: 1,000 writes a day)
+export const NEWS_EVERY_MIN = 60;             // the news check runs once an hour (Dongmin 4 Dec; KV free tier: 1,000 writes a day)
 export const newsDue = (t, every) => new Date(t).getUTCMinutes() % (Number(every) || NEWS_EVERY_MIN) === 0;
-export const MAX_AGE_MIN = 20;                 // older headlines are not news any more
-export const MAX_PER_RUN = 3;
+export const MAX_AGE_MIN = 75;                 // an hour between checks plus slack, so no headline falls between them
+export const MAX_PER_RUN = 6;
 export const MAX_PER_DAY = 40;                 // also caps Claude calls per day
 // "Major news only" (Dongmin 2026-11-10): importance 4+, at most 6 flashes a day, and a second
 // flash on the same stock within 6 hours only if it is a 5.

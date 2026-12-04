@@ -1,10 +1,10 @@
 name: Stock alerts
 on:
   schedule:
-    # Every 10 minutes. watch.py asks Yahoo which session is live and exits after a
+    # Every hour. watch.py asks Yahoo which session is live and exits after a
     # single call when US markets are shut, so a closed-market run is nearly free.
     # Doing it this way means no cron timezone arithmetic and no US daylight-saving edge.
-    - cron: '*/10 * * * *'
+    - cron: '0 * * * *'      # hourly backup (Dongmin 4 Dec); the Worker starts it on the hour
     # Evening check: 16:20 and 16:50 New York time (UTC 20:20/20:50 in summer, 21:20/21:50 in
     # winter). watch.py checks the New York clock itself, so the off-season pair just exits.
     - cron: '20,50 20,21 * * 1-5'

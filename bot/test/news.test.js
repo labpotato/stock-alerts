@@ -35,7 +35,7 @@ test("the rule filter passes events from trusted sources and drops opinion and u
 test("old, already-seen and duplicate headlines are not candidates", () => {
   const mk = (id, title, ageMin) => ({ id, title, source: "Reuters", feed: "gnews", ts: NOW - ageMin * 60000, link: "" });
   const items = [mk("a", "Tesla recall hits 1 million cars", 2), mk("b", "Tesla recall hits 1 million cars", 3),
-                 mk("c", "Palantir wins army contract", 45), mk("d", "Nvidia earnings beat", 1)];
+                 mk("c", "Palantir wins army contract", 90), mk("d", "Nvidia earnings beat", 1)];
   const got = pickCandidates(items, new Set(["d"]), NOW).map((x) => x.id);
   assert.deepEqual(got, ["a"]);
 });
@@ -265,10 +265,11 @@ test("filed numbers and Congress trades for the headline's tickers reach Claude"
   assert.match(h.calls[0].system[0].text, /never present them as inside information/);
 });
 
-test("the news check runs every 5 minutes, keeping KV writes under the free plan's 1,000 a day", async () => {
+test("the news check runs once an hour, keeping KV writes under the free plan's 1,000 a day", async () => {
   const { newsDue } = await import("../src/news.js");
   const day = Array.from({ length: 1440 }, (_, i) => Date.parse("2026-12-01T00:00:00Z") + i * 60000);
-  assert.equal(day.filter((t) => newsDue(t)).length, 288);
-  assert.equal(newsDue(Date.parse("2026-12-01T10:05:00Z")), true);
+  assert.equal(day.filter((t) => newsDue(t)).length, 24);
+  assert.equal(newsDue(Date.parse("2026-12-01T10:00:00Z")), true);
+  assert.equal(newsDue(Date.parse("2026-12-01T10:05:00Z")), false);
   assert.equal(newsDue(Date.parse("2026-12-01T10:07:00Z")), false);
 });
