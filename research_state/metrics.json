@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "companies": [
     {
       "ticker": "BE",
@@ -37,16 +37,16 @@
       "ticker": "NVDA",
       "name": "NVIDIA CORP",
       "cik": "0001045810",
-      "period_end": "2026-07-26",
-      "revenue_ttm": 302969000000,
-      "net_income_ttm": 192879000000,
-      "eps_ttm": 7.91,
-      "revenue_growth_yoy": 105.9,
-      "eps_growth_yoy": 127.8,
-      "net_income_growth_yoy": 125.9,
-      "gross_margin": 75.0,
-      "operating_margin": 66.2,
-      "net_margin": 62.0,
+      "period_end": "2026-10-25",
+      "revenue_ttm": 361807000000,
+      "net_income_ttm": 226256000000,
+      "eps_ttm": 9.31,
+      "revenue_growth_yoy": 103.2,
+      "eps_growth_yoy": 107.7,
+      "net_income_growth_yoy": 104.6,
+      "gross_margin": 74.8,
+      "operating_margin": 66.9,
+      "net_margin": 56.4,
       "source": "SEC XBRL company facts"
     },
     {
