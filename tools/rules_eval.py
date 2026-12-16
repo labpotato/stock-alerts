@@ -16,6 +16,7 @@ Strategies
   hold_mtop   hold, but step out on an M-top (the W-bottom upside down), back in on any BUY or W
   clearout    hold; the clear-out rule sells when even the top of the range or RSI 70 is under the cost; back in on any BUY
   trend200    benchmark idea, not a rule of yours: in while the close is above its 200-day average
+  trend200_w  trend200, plus the ③ W-bottom trades (stop / 3R target) while below the 200-day average
 Usage: python3 tools/rules_eval.py [start_year]   (network; GitHub Actions)"""
 import json
 import sys
@@ -96,7 +97,7 @@ def positions(rows, s, k, r, wset, wstop, mset, start):
             ag[i] = (ag[i - 1] * 13 + g[i]) / 14
             al[i] = (al[i - 1] * 13 + l_[i]) / 14
     P = {key: [0] * n for key in ("hold", "range", "momentum", "either", "strong", "w_3R", "w_sells",
-                                   "hold_mtop", "clearout", "trend200")}
+                                   "hold_mtop", "clearout", "trend200", "trend200_w")}
     st = {key: 0 for key in P}
     w_trade = None
     cost_basis = None
@@ -134,6 +135,7 @@ def positions(rows, s, k, r, wset, wstop, mset, start):
         elif st["clearout"] == 0 and buy[i]:
             st["clearout"], cost_basis = 1, c[i]
         st["trend200"] = 1 if sma200[i] is not None and c[i] > sma200[i] else 0
+        st["trend200_w"] = 1 if (st["trend200"] or st["w_3R"]) else 0
         for key in P:
             P[key][i] = st[key]
     return P
