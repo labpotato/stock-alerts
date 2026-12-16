@@ -1366,7 +1366,37 @@ def colour_moves(text):
     return re.sub(r"(<b>)?\bdown (<b>)?(\d)", lambda m: f"🔴▼ {m.group(1) or ''}down {m.group(2) or ''}{m.group(3)}", text)
 
 
+def short_anomaly(a, rows, sess):
+    """Fast / unusual moves, short (Dongmin 16 Dec): the header says what it is, and that it is not a signal."""
+    d = a.get("dir", 0)
+    arrow = "▲" if d > 0 else "▼" if d < 0 else "■"
+    what = ("FAST 3-DAY " if a.get("kind") == "run" else "FAST ") + ("RISE" if d > 0 else "DROP" if d < 0 else "MOVE")
+    first = lambda txt: re.sub(r"<[^>]+>", "", colour_moves(txt)).split("\n\n")[0].strip()
+    if a["ticker"]:
+        t = a["ticker"]
+        o = next(x for x in rows if x["t"] == t)
+        prev = (o["d"].get("c") or [None])[-1]
+        pct = (o["px"] / prev - 1) * 100 if prev else None
+        lines = [f"⚡{move_mark(d)} <b>{what} · {esc(label(t))}</b>  {rate(t, o['px'])}"
+                 + (f"  {arrow}{abs(pct):.1f}% today" if pct is not None else ""),
+                 f"<i>{esc(full_name(t, o))}</i>",
+                 "Not a buy/sell signal: an unusually big move for this one."]
+        rest = re.sub(r"<[^>]+>", "", a["text"]).split("\n\n")[1:2]
+        if rest:
+            lines.append(rest[0].strip())
+        lines.append(f"<i>🕐 {when_text()} · {sess_text(t, o.get('sess', sess))}</i>")
+        png = price_chart(t, full_name(t, o), o["d"], o["ev"], what.title(),
+                          UP_C if d > 0 else DOWN_C if d < 0 else "#ef6c00", a["note"], shade=a.get("shade", 0))
+        return "\n".join(lines), png
+    lines = [f"⚡{move_mark(d)} <b>MARKET {'RISE' if d > 0 else 'DROP' if d < 0 else 'MOVE'} · {esc(a['title'])}</b>",
+             "Not a buy/sell signal: the whole market is moving together.", first(a["text"]),
+             f"<i>🕐 {when_text()} · {SESSION_PLAIN.get(sess, sess)}</i>"]
+    return "\n".join(lines), group_chart(rows, a["title"], a.get("period", 1))
+
+
 def anomaly_message(a, rows, sess):
+    if not CFG.get("long_messages", False) and not (a["ticker"] and is_fx(a["ticker"])):
+        return short_anomaly(a, rows, sess)
     d = a.get("dir", 0)
     head = f"{move_mark(d)} <b>{esc(a['title'])}</b>"
     if a["ticker"] and is_fx(a["ticker"]) and a.get("kind") == "move":
