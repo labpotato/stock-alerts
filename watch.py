@@ -2849,6 +2849,22 @@ def write_settled(res, day, state, notes):
             "k_state": st["k_state"], "r_state": st["r_state"], "signal": st["signal"],
             "margin_k_pct": st["margin_k_pct"], "margin_r_pts": st["margin_r_pts"],
             "knife_edge": st["knife_edge"]}
+        # The rule of 16 Dec for the post-close run: 200-day trend and the ③ W-bottom on this bar.
+        try:
+            rows_, dates_ = _r["rows"], _r["dates"]
+            tr = trend200([x[3] for x in rows_], dates_)
+            if tr and not is_fx(t):
+                cross = ("down" if tr["prev_close"] >= tr["prev_sma"] and tr["close"] < tr["sma"] else
+                         "up" if tr["prev_close"] <= tr["prev_sma"] and tr["close"] > tr["sma"] else None)
+                out["settled"]["tickers"][t].update({"sma200": sig6(tr["sma"]),
+                                                     "trend": "above" if tr["close"] > tr["sma"] else "below",
+                                                     "trend_cross": cross})
+            w_ = PT.latest(rows_, dates_).get("w")
+            out["settled"]["tickers"][t]["w_bottom"] = (
+                {"date": w_["date"], "close": sig6(w_["close"]), "stop": sig6(w_["stop"]), "target": sig6(w_["target"])}
+                if w_ else None)
+        except Exception as e:
+            notes.append(f"{t}: trend/W fields failed ({e})")
     out["intraday_sent"] = intraday_keys(state, day)
     json.dump(out, open(STATUS, "w"), indent=1)
 

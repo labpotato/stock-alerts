@@ -102,6 +102,8 @@ def test_evening_check_confirmed_and_faded(make_watch):
     for k in ("close", "ma3", "upper", "lower", "rsi", "k_state", "r_state", "signal",
               "margin_k_pct", "margin_r_pts", "knife_edge"):
         assert k in s["settled"]["tickers"]["QQQ"]
+    q = s["settled"]["tickers"]["QQQ"]                    # 16 Dec: the trend rule and the W-bottom for the email
+    assert "w_bottom" in q and q.get("trend") in ("above", "below") and q["sma200"] > 0
     assert w.settled_pass(state) == []                  # once per day
 
 
