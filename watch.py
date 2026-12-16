@@ -405,8 +405,11 @@ def live(t):
              if mt is not None else None)
     edate = dt.datetime.fromtimestamp(time.time() + off, dt.timezone.utc).date().isoformat()
     name = meta.get("longName") or meta.get("shortName")
+    highs, lows = q.get("high") or [], q.get("low") or []
+    bars = [(ts[i], highs[i], lows[i]) for i in range(min(len(ts), len(highs), len(lows)))
+            if highs[i] is not None and lows[i] is not None]
     return {"px": px, "prev": prev, "sess": sess, "hi": hi, "lo": lo, "mdate": mdate, "edate": edate,
-            "name": name,
+            "name": name, "bars": bars,
             "n": sum(1 for x in closes if x is not None)}
 
 
@@ -754,6 +757,128 @@ def fires_chip(t, side, settled_line=None, fires=None):
             else "#c62828" if would else "#757575", would)
 
 
+# ---------------------------------------------------------------- short messages (Dongmin 16 Dec)
+# "Too content heavy, header not intuitive, rule 1 and 2 confusing." Every signal is one photo with a
+# short caption: what it is, the two checks in plain words, what your plan does, when.
+CHECK = {("k", "BUY"): "Range: back up from unusually low",
+         ("r", "BUY"): "Momentum: selling has eased (score back over 30)",
+         ("k", "SELL"): "Range: back down from unusually high",
+         ("r", "SELL"): "Momentum: buying has cooled (score back under 70)"}
+IDLE = {"k": "Range: no signal", "r": "Momentum: no signal"}
+
+
+def _sgt(ts):
+    try:
+        return dt.datetime.fromtimestamp(ts, dt.timezone(dt.timedelta(hours=8))).strftime("%H:%M")
+    except Exception:
+        return "?"
+
+
+def checks_lines(side, said, ev=None):
+    out = []
+    for n, l in (("①", "k"), ("②", "r")):
+        if l in said:
+            out.append(f"✅ {n} {CHECK[(l, side)]}")
+        else:
+            extra = f" (score {ev['rsi']:.0f})" if (ev and l == "r" and ev.get("rsi") is not None) else ""
+            out.append(f"▫️ {n} {IDLE[l]}{extra}")
+    k = len(said)
+    out.append(f"→ <b>{'STRONG ' if k == 2 else ''}{side}</b>: {k} of 2 checks" + ("" if k == 2 else " (2 of 2 = STRONG)"))
+    return out
+
+
+def extras_line(t, side, legs):
+    bits = []
+    pv = None if is_fx(t) else panel_view(t)
+    if pv:
+        bits.append(f"🏛️ Panel {pv[1]}")
+    h = OD.history(t, legs, side) if not is_fx(t) else None
+    if h:
+        bits.append(f"📜 After past {side}s: higher 20 days later {h['higher']:.0f}% (any day {(h['base'] or {}).get('higher', 0):.0f}%)")
+    return " · ".join(bits)
+
+
+def short_signal(o, side, legs, earlier, sess, kind="live", at=None):
+    """kind: live (at this reading), between (reached between readings), close (missed on the close)."""
+    t, ev = o["t"], o["ev"]
+    said = set(legs) | set(earlier)
+    strong = said == {"k", "r"}
+    verdict = f"{'STRONG ' if strong else ''}{side}"
+    dot = "🟢" if side == "BUY" else "🔴"
+    prev = (o["d"].get("c") or [None])[-1]
+    chg = (ev["px"] / prev - 1) * 100 if prev else None
+    move = f"  {'▲' if chg > 0 else '▼'}{abs(chg):.1f}% today" if chg is not None and kind != "close" else ""
+    if is_fx(t):
+        frm, to = fx_action(t, side)
+        unit, now = fx_buys(t, frm, to, ev["px"])
+        _, usual = fx_buys(t, frm, to, (ev["up"] + ev["lo"]) / 2)
+        pct = (now / usual - 1) * 100
+        head = f"💱{dot} <b>Buy {to} with {frm}</b> · {'STRONG' if strong else 'signal'}"
+        lines = [head, f"{fx_amount(frm, unit, whole=True)} → <b>{fx_amount(to, now)}</b>"
+                 + (f" ({pct:.1f}% more than a typical day)" if pct >= 0.1 else "")]
+    else:
+        lines = [f"{dot} <b>{verdict} · {esc(label(t))}</b>  {rate(t, ev['px'])}{move}", f"<i>{esc(full_name(t, o))}</i>"]
+    if kind == "between" and at:
+        lines.append(f"⏱️ Reached {rate(t, at['px'])} at {_sgt(at['ts'])} SGT, between checks; now {rate(t, ev['px'])}.")
+    if kind == "close":
+        lines.append(f"🔔 Seen on the official close of {esc(at or '?')}; the live check missed it.")
+    lines += [""] + checks_lines(side, said, ev) + [""]
+    if not is_fx(t):
+        lines.append(f"💼 {plan_text(t, side)}")
+        for a in twins_of(t):
+            lines.append(f"🔗 Also covers {esc(label(a))} (same index).")
+    x = extras_line(t, side, sorted(said))
+    if x:
+        lines.append(x)
+    lines.append(f"<i>🕐 {when_text()} · {'official close' if kind == 'close' else sess_text(t, sess)} · alert only, nothing traded</i>")
+    note = "back into its normal range" if "k" in said else ("momentum turned" if side == "BUY" else "momentum cooled")
+    head = (f"{verdict}: buy {fx_action(t, side)[1]} with {fx_action(t, side)[0]}" if is_fx(t)
+            else f"{verdict} at {money(t, ev['px'])}")
+    sc = "#2e7d32" if side == "BUY" else "#c62828"
+    png = price_chart(t, full_name(t, o), o["d"], ev, head, sc, note,
+                      chips=[fires_chip(t, side), panel_chip(t)])
+    return "\n".join(lines).replace("\n\n\n", "\n\n"), png
+
+
+def missed_closes(rows, state, fired, by_t):
+    """Signals on the newest settled daily bar that no live reading sent (see decide 2a)."""
+    out, acts = [], set()
+    today = CTX.get("today") or dt.date.today()
+    for o in rows:
+        t, h = o["t"], o["d"].get("hist")
+        if not h or len(h.get("c") or []) < 2 or (CFG.get("same_as") or {}).get(t) in by_t:
+            continue
+        try:
+            if (today - dt.date.fromisoformat(h["dates"][-1][:10])).days > 4:
+                continue
+        except Exception:
+            continue
+        g = lambda key, i: h[key][i]
+        k, r = SG.states(g("c", -2), g("ma3", -2), g("up", -2), g("lo", -2), g("rsi", -2),
+                         g("c", -1), g("ma3", -1), g("up", -1), g("lo", -1), g("rsi", -1))
+        if {k, r} == {"BUY", "SELL"}:
+            continue
+        for side in ("BUY", "SELL"):
+            legs = [l for l, st in (("k", k), ("r", r)) if st == side]
+            if not legs:
+                continue
+            bar_, prior = h["dates"][-1], h["dates"][-2]
+            told = any(fired.get(f"{t}:{side}:{l}") == prior or fired.get(f"close:{t}:{side}:{l}") == bar_
+                       for l in legs)
+            for l in legs:
+                fired[f"close:{t}:{side}:{l}"] = bar_
+            if told:
+                continue
+            if is_fx(t):
+                act = "{}>{}:{}".format(*fx_action(t, side), bar_)
+                if act in acts:
+                    continue
+                acts.add(act)
+            ev = dict(o["ev"], px=g("c", -1), up=g("up", -1), lo=g("lo", -1), ma3=g("ma3", -1), rsi=g("rsi", -1))
+            out.append(short_signal(dict(o, ev=ev), side, legs, [], o.get("sess"), kind="close", at=bar_))
+    return out
+
+
 # The two measures, in words.
 #   "k" = price range  (Keltner channel around the 3-day average)
 #   "r" = momentum     (RSI, a 0-100 score of how hard the price has been rising or falling)
@@ -835,7 +960,11 @@ def fx_chart(o, side=None):
 
 
 def signal_message(o, side, legs, earlier, sess, held=False):
-    """One message for one ticker: verdict from the two measures, reasons, plan, chart."""
+    """One message for one ticker: the short form (Dongmin 16 Dec); the long form below is kept for
+    config long_messages: true."""
+    if not CFG.get("long_messages", False):
+        at = o.get("between")
+        return short_signal(o, side, legs, earlier, sess, kind="between" if at else "live", at=at)
     if is_fx(o["t"]):
         return fx_signal_message(o, side, legs, earlier, sess)
     t, ev, ref = o["t"], o["ev"], o["ref"]
@@ -892,6 +1021,13 @@ def signal_message(o, side, legs, earlier, sess, held=False):
 def upgrade_message(o, side, legs, earlier, sess):
     """The second measure agrees later the same day: one short line, no second full alert."""
     t, ev = o["t"], o["ev"]
+    if not CFG.get("long_messages", False) and not is_fx(t):
+        dot = "🟢" if side == "BUY" else "🔴"
+        return "\n".join([f"{dot}{dot} <b>Now STRONG {side} · {esc(label(t))}</b>  {rate(t, ev['px'])}",
+                          f"✅ ② {CHECK[(legs[0], side)]}" if legs[0] == "r" else f"✅ ① {CHECK[(legs[0], side)]}",
+                          f"Both checks now agree (the other one said {side} earlier today).",
+                          f"💼 {plan_text(t, side)}",
+                          f"<i>🕐 {when_text()} · alert only</i>"])
     if is_fx(t):
         frm, to = fx_action(t, side)
         unit, now = fx_buys(t, frm, to, ev["px"])
@@ -1747,7 +1883,8 @@ def poll(state):
         # so an after-hours cross is not reported again at the next pre-market.
         # The evening check may run after midnight, so yesterday's alert list is kept for it.
         last = {"day": state.get("day"), "sent": state.get("sent", [])}
-        keep = {k: state.get(k) for k in ("obs", "fx_version", "settled_done", "paused", "splits", "hedge", "fired")}
+        keep = {k: state.get(k) for k in ("obs", "obs_ts", "fx_version", "settled_done", "paused", "splits", "hedge",
+                                          "fired", "clear_out")}
         state.clear()
         state.update({"day": today, "sent": [], "pending": {}, "last_day": last})
         state.update({k: v for k, v in keep.items() if v is not None})
@@ -1835,6 +1972,21 @@ def poll(state):
             ref = state["obs"].get(t) if REALTIME else None
             ev = evaluate(d, px, lv["hi"], lv["lo"], ref)
             ev["t"] = t
+            # Between readings (Dongmin 16 Dec): the price may have reached a signal and come back
+            # before this reading. Judge the highest and the lowest minute since the last reading too:
+            # a BUY needs a higher price (its 3-day average or score climbs), a SELL a lower one.
+            obs_ts = state.setdefault("obs_ts", {})
+            since = obs_ts.get(t) if ref is not None else None
+            swing = {}
+            pts = [b for b in (lv.get("bars") or []) if since is None or b[0] > since]
+            if pts and not (tsess in ("PRE", "POST") and t in THIN):
+                top, bot = max(pts, key=lambda b: b[1]), min(pts, key=lambda b: b[2])
+                for side, p_, when_ in (("BUY", top[1], top[0]), ("SELL", bot[2], bot[0])):
+                    e_ = evaluate(d, p_, lv["hi"], lv["lo"], ref)
+                    legs_ = [l for l in ("k", "r") if e_[l] == side and ev[l] != side]
+                    if legs_:
+                        swing[side] = {"legs": legs_, "px": p_, "ts": when_}
+            obs_ts[t] = time.time()
             if ref is None:   # the comparison point, in the same shape, for the explanations
                 ref = {"px": pc, "ma3": d["ma3"], "up": d["up"], "lo": d["lo"], "rsi": d["rsi"]}
             pv = {"c": ref["px"], "ma3": ref["ma3"], "up": ref["up"], "lo": ref["lo"], "rsi": ref["rsi"]}
@@ -1849,7 +2001,7 @@ def poll(state):
                     if near is None or abs(p) < abs(near):
                         near = round(p, 1)
             rows.append({"t": t, "d": d, "ev": ev, "ref": ref, "px": px, "name": lv.get("name"), "sess": tsess,
-                         "tb": tb, "ts": ts, "near": near, "edge": edge})
+                         "tb": tb, "ts": ts, "near": near, "edge": edge, "swing": swing})
         except Exception as e:
             errs.append(f"{t}: {e}")
     if not rows:
@@ -2018,8 +2170,13 @@ def decide(rows, alerts, state, sess):
         for side in ("BUY", "SELL"):
             legs = [l for l in ("k", "r") if ev[l] == side and not done(t, side, l)
                     and f"{t}:{side}:{l}" not in pending]
+            sw = (o.get("swing") or {}).get(side) or {}
+            between = [l for l in sw.get("legs", []) if l not in legs and not done(t, side, l)
+                       and f"{t}:{side}:{l}" not in pending]
+            legs = legs + between
             if not legs:
                 continue
+            o["between"] = sw if between and len(between) == len(legs) else None
             tw = (CFG.get("same_as") or {}).get(t)
             if tw in by_t and (side in (by_t[tw]["ev"]["k"], by_t[tw]["ev"]["r"])
                                or any(done(tw, side, l) for l in ("k", "r"))):
@@ -2048,6 +2205,12 @@ def decide(rows, alerts, state, sess):
             else:
                 out.append(signal_message(o, side, legs, earlier, o.get("sess", sess)))
 
+    # 2a. Missed closes (Dongmin 16 Dec: currency signals were lost). A signal that shows on the
+    #     official daily close but was never sent live (a currency day ends at midnight UTC, between
+    #     two hourly readings) is sent once, on the first reading after that bar has settled.
+    if CFG.get("missed_close_alerts", True):
+        out += missed_closes(rows, state, fired, by_t)
+
     # 2b. Touches (Dongmin 26 Nov): the price reaching the bottom line, or momentum reaching 30.
     #     Once per ticker and line per settled bar; both at once make one message.
     if CFG.get("touch_alerts", True):
@@ -2069,6 +2232,8 @@ def decide(rows, alerts, state, sess):
     told = {k.split(":", 2)[2] for k in sent if k.startswith(("anom:move:", "anom:run:"))}
     told |= {k[5:] for k, v in fired.items() if k.startswith("anom:") and v == bar(k[5:])}
     MARKET_WIDE = ("market", "breadth", "group1", "group5")
+    if not CFG.get("unusual_alerts", True):       # signals only (Dongmin 16 Dec): no unusual-move notes
+        alerts = []
     market_told = any(k == "anom:market" or k.startswith(("anom:breadth:", "anom:group1:", "anom:group5:"))
                       for k in sent)
     for a in merge_ticker_alerts(alerts):

@@ -328,3 +328,61 @@ def test_clear_out_rule_asks_for_the_cost_when_missing_and_the_stock_is_down_har
     msgs = w.clear_out_messages(rows, state, "REG")
     assert len(msgs) == 1 and "/holdings NVDA cost" in msgs[0][0]
     assert w.clear_out_messages(rows, state, "REG") == []                            # asks once a week
+
+
+# ---------------------------------------------------------------- Dongmin 16 Dec: short, signals only, nothing lost
+def test_short_signal_is_one_photo_with_plain_checks(make_watch):
+    w, m = make_watch(tickers=("QQQ", "GLDM"), live_config=True)
+    state = {"sent": [], "pending": {}, "obs": {}}
+    m.now, m.prices = et(2026, 11, 4, 15, 50), {"GLDM": 80.38}
+    res, sess, _ = w.poll(state)
+    text = next(t for t, _ in w.decide(res[0], [], state, sess) if "GLDM" in t.split("\n")[0])
+    assert text.startswith("🟢 <b>BUY · GLDM</b>")
+    assert "✅ ① Range: back up from unusually low" in text and "▫️ ② Momentum: no signal" in text
+    assert "1 of 2 checks" in text and w.plain_len(text) <= 1000          # fits one photo caption
+    assert "My algorithm" not in text and "Likely range" not in text
+
+
+def test_signals_only_no_touch_or_unusual_move_notes(make_watch):
+    w, m = make_watch(tickers=("QQQ", "GLDM"), live_config=True)
+    assert w.CFG["touch_alerts"] is False and w.CFG["unusual_alerts"] is False
+    state = {"sent": [], "pending": {}, "obs": {}}
+    m.now, m.prices = et(2026, 11, 4, 15, 50), {"GLDM": 70.0}
+    res, sess, alerts = w.poll(state)
+    msgs = w.decide(res[0], alerts or [{"key": "anom:move:GLDM", "kind": "move", "ticker": "GLDM", "title": "x",
+                                         "chart_head": "x", "note": "x", "text": "x", "dir": -1}], state, sess)
+    assert not [t for t, _ in msgs if "UNUSUAL" in t or "TOUCHED" in t]
+
+
+def test_a_signal_reached_between_readings_is_told(make_watch):
+    """The price touched the BUY level between two readings and came back: still told, saying so."""
+    w, m = make_watch(tickers=("QQQ", "GLDM"), live_config=True)
+    state = {"sent": [], "pending": {}, "obs": {}}
+    m.now, m.prices = et(2026, 11, 4, 15, 20), {"GLDM": 76.5}
+    res, sess, _ = w.poll(state)
+    assert not [t for t, _ in w.decide(res[0], [], state, sess) if "GLDM" in t.split("\n")[0]]
+    m.now, m.prices, m.extended_high = et(2026, 11, 4, 15, 40), {"GLDM": 76.5}, {"GLDM": 80.6}
+    res, sess, _ = w.poll(state)
+    o = next(x for x in res[0] if x["t"] == "GLDM")
+    assert o["ev"]["k"] != "BUY" and "k" in o["swing"]["BUY"]["legs"]
+    text = next(t for t, _ in w.decide(res[0], [], state, sess) if "GLDM" in t.split("\n")[0])
+    assert "between checks" in text and "Reached $80.60" in text
+
+
+def test_a_close_signal_the_live_check_missed_is_sent_once(make_watch):
+    """9 Dec: SGD/KRW gave a momentum BUY on its daily close, between two hourly readings. Not lost now."""
+    w, m = make_watch(tickers=("QQQ", "GLDM"), live_config=True)
+    state = {"sent": [], "pending": {}, "obs": {}}
+    m.now, m.prices = et(2026, 11, 4, 15, 50), {"GLDM": 79.0}
+    res, sess, _ = w.poll(state)
+    o = next(x for x in res[0] if x["t"] == "GLDM")
+    h = o["d"]["hist"]
+    h["rsi"][-2], h["rsi"][-1] = 28.0, 31.0                 # the settled bar crossed back over 30
+    w.CTX["today"] = w.dt.date.fromisoformat(h["dates"][-1][:10])
+    rows = [o]
+    first = [t for t, _ in w.decide(rows, [], state, sess) if "official close" in t]
+    assert len(first) == 1 and "✅ ② Momentum: selling has eased" in first[0]
+    assert not [t for t, _ in w.decide(rows, [], state, sess) if "official close" in t]   # once
+    # Sent live during that bar (against the bar before it): not repeated.
+    state2 = {"sent": [], "pending": {}, "obs": {}, "fired": {"GLDM:BUY:r": h["dates"][-2]}}
+    assert not [t for t, _ in w.decide(rows, [], state2, sess) if "official close" in t]
