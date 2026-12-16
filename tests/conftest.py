@@ -111,7 +111,7 @@ def make_watch(tmp_path, monkeypatch):
             # The older tests check the detailed messages and the extra notices, now switched off by
             # default (Dongmin 16 Dec). live_config=True tests the config as it ships.
             cfg.update({"long_messages": True, "touch_alerts": True, "unusual_alerts": True,
-                        "missed_close_alerts": False})
+                        "missed_close_alerts": False, "sell_alerts": True, "trend_alerts": False})
         cfg["tickers"], cfg["benchmark"] = list(tickers), benchmark
         cfg["fx"] = fx if fx is not None else {}
         cfg["include_info_tickers"] = False
