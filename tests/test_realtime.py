@@ -393,3 +393,32 @@ def test_a_close_signal_the_live_check_missed_is_sent_once(make_watch):
     # Sent live during that bar (against the bar before it): not repeated.
     state2 = {"sent": [], "pending": {}, "obs": {}, "fired": {"GLDM:BUY:r": h["dates"][-2]}}
     assert not [t for t, _ in w.decide(rows, [], state2, sess) if "official close" in t]
+
+
+def test_w_bottom_buy_is_sent_once_after_its_candle_closes(make_watch):
+    """16 Dec: ③ W-bottom as a buy signal."""
+    import patterns as PT
+    # a deep drop under the band, a bounce, a shallower second dip inside the band, a bullish engulfing
+    rows, px = [], 100.0
+    for i in range(70):
+        rows.append((px, px + 0.5, px - 0.5, px + 0.05)); px += 0.05
+    for d in range(8):                       # slide, then three red candles far under the band
+        o = px; px -= 2.2; rows.append((o, o + 0.2, px - 0.3, px))
+    o = px; rows.append((o - 0.5, px + 2.5, o - 0.6, px + 2.2)); px += 2.2      # first bounce: bullish engulfing
+    o = px; px -= 1.5; rows.append((o, o + 0.1, px - 0.2, px))                  # second dip (red)
+    rows.append((px - 0.2, px + 2.4, px - 0.3, px + 2.0))                       # engulfing up: BUY
+    dates = [f"2026-10-{(i % 28) + 1:02d}" for i in range(len(rows) - 1)] + ["2026-12-15"]
+    got = PT.w_entries(rows)
+    assert got and got[-1][0] == len(rows) - 1, got
+    lat = PT.latest(rows, dates)
+    assert lat["w"]["date"] == "2026-12-15" and lat["w"]["stop"] < lat["w"]["close"] < lat["w"]["target"]
+    w, m = make_watch(tickers=("QQQ", "GLDM"), live_config=True)
+    state = {"sent": [], "pending": {}, "obs": {}}
+    m.now, m.prices = et(2026, 11, 4, 15, 50), {"GLDM": 79.0}
+    res, sess, _ = w.poll(state)
+    o = next(x for x in res[0] if x["t"] == "GLDM")
+    o["d"]["pattern"] = lat
+    w.CTX["today"] = w.dt.date(2026, 12, 16)
+    msgs = [t for t, _ in w.decide([o], [], state, sess) if "W-bottom" in t]
+    assert len(msgs) == 1 and msgs[0].startswith("🟢 <b>BUY · ③ W-bottom · GLDM</b>") and "Stop" in msgs[0]
+    assert not [t for t, _ in w.decide([o], [], state, sess) if "W-bottom" in t]          # once
