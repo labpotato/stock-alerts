@@ -211,8 +211,8 @@
     ]
   },
   "_clear_out_note": "Clear-out rule (Dongmin 2026-11-30): a held single stock whose best rebound within its normal range (the top Keltner band, or the price where RSI reaches 70) still leaves it below the average cost gets a 'consider clearing' alert; advice only, never an order; Rule A buys on it fire nothing while active. Costs live in costs.json in the private repo.",
-  "unusual_alerts": false,
-  "_unusual_alerts_note": "Unusual-move notes off (Dongmin 2026-12-16: signals only). true turns them back on.",
+  "unusual_alerts": true,
+  "_unusual_alerts_note": "Fast / unusual-move notes on (Dongmin 2026-12-16: keep them, with a clear 'FAST DROP / FAST RISE, not a signal' header).",
   "missed_close_alerts": true,
   "long_messages": false,
   "_messages_note": "Short signal messages (Dongmin 2026-12-16); long_messages: true brings back the detailed form. missed_close_alerts sends a signal seen on the official daily close that no live reading sent."

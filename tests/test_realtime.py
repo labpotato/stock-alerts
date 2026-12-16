@@ -343,15 +343,22 @@ def test_short_signal_is_one_photo_with_plain_checks(make_watch):
     assert "My algorithm" not in text and "Likely range" not in text
 
 
-def test_signals_only_no_touch_or_unusual_move_notes(make_watch):
+def test_no_touch_notes_and_fast_moves_say_what_they_are(make_watch):
     w, m = make_watch(tickers=("QQQ", "GLDM"), live_config=True)
-    assert w.CFG["touch_alerts"] is False and w.CFG["unusual_alerts"] is False
+    assert w.CFG["touch_alerts"] is False and w.CFG["unusual_alerts"] is True
+    rows = [{"t": "GLDM", "px": 76.0, "d": {"c": [80.0]}, "ev": {}, "sess": "REGULAR"}]
+    a = {"ticker": "GLDM", "kind": "move", "dir": -1, "title": "Unusual move — GLDM", "chart_head": "x", "note": "x",
+         "text": "<b>$76.00</b>, down <b>5.0%</b> today.\n\nOn a normal day it moves about 1.0% either way."}
+    t, _ = w.anomaly_message(a, rows, "REGULAR")
+    assert t.startswith("⚡🔴▼ <b>FAST DROP · GLDM</b>") and "▼5.0% today" in t and "Not a buy/sell signal" in t
+    assert len(t.split("\n")) <= 6
+    w.CFG["unusual_alerts"] = False
     state = {"sent": [], "pending": {}, "obs": {}}
     m.now, m.prices = et(2026, 11, 4, 15, 50), {"GLDM": 70.0}
     res, sess, alerts = w.poll(state)
     msgs = w.decide(res[0], alerts or [{"key": "anom:move:GLDM", "kind": "move", "ticker": "GLDM", "title": "x",
                                          "chart_head": "x", "note": "x", "text": "x", "dir": -1}], state, sess)
-    assert not [t for t, _ in msgs if "UNUSUAL" in t or "TOUCHED" in t]
+    assert not [t for t, _ in msgs if "UNUSUAL" in t or "TOUCHED" in t or "FAST" in t]
 
 
 def test_a_signal_reached_between_readings_is_told(make_watch):
