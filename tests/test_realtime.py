@@ -422,3 +422,26 @@ def test_w_bottom_buy_is_sent_once_after_its_candle_closes(make_watch):
     msgs = [t for t, _ in w.decide([o], [], state, sess) if "W-bottom" in t]
     assert len(msgs) == 1 and msgs[0].startswith("🟢 <b>BUY · ③ W-bottom · GLDM</b>") and "Stop" in msgs[0]
     assert not [t for t, _ in w.decide([o], [], state, sess) if "W-bottom" in t]          # once
+
+
+def test_trend_break_and_back_and_muted_sells(make_watch):
+    """16 Dec: the evidence-based setup. Sell reason = a close under the 200-day average; ① ② SELLs muted."""
+    w, m = make_watch(tickers=("QQQ", "GLDM"), live_config=True)
+    assert w.CFG["sell_alerts"] is False and w.CFG["trend_alerts"] is True
+    c = [100.0] * 199 + [100.0, 101.0, 98.0]
+    tr = w.trend200(c, ["2026-12-%02d" % (1 + i % 28) for i in range(len(c) - 1)] + ["2026-12-15"])
+    assert tr["prev_close"] >= tr["prev_sma"] and tr["close"] < tr["sma"]
+    state = {"sent": [], "pending": {}, "obs": {}}
+    m.now, m.prices = et(2026, 11, 4, 15, 50), {"GLDM": 79.0}
+    res, sess, _ = w.poll(state)
+    o = next(x for x in res[0] if x["t"] == "GLDM")
+    o["d"]["trend"] = tr
+    w.CTX["today"] = w.dt.date(2026, 12, 16)
+    msgs = [t for t, _ in w.decide([o], [], state, sess) if "TREND" in t]
+    assert len(msgs) == 1 and msgs[0].startswith("🔻 <b>TREND BREAK · GLDM</b>") and "reduce or step aside" in msgs[0]
+    assert not [t for t, _ in w.decide([o], [], state, sess) if "TREND" in t]        # once per bar
+    o["d"]["trend"] = dict(tr, prev_close=97.0, close=102.0, date="2026-12-16")
+    assert any(t.startswith("🔺 <b>TREND BACK · GLDM</b>") for t, _ in w.decide([o], [], state, sess))
+    # a ① / ② SELL on a stock is not sent any more
+    o["ev"] = dict(o["ev"], k="SELL", r="NONE")
+    assert not [t for t, _ in w.decide([o], [], state, sess) if "SELL" in t.split("\n")[0]]

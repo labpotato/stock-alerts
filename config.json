@@ -217,5 +217,8 @@
   "long_messages": false,
   "_messages_note": "Short signal messages (Dongmin 2026-12-16); long_messages: true brings back the detailed form. missed_close_alerts sends a signal seen on the official daily close that no live reading sent.",
   "w_bottom_alerts": true,
-  "_w_bottom_note": "\u2462 W-bottom BUY on settled daily candles (Dongmin 2026-12-16). Tested 2006-2026 on the watchlist: 67% higher 20 days later vs 60% any day, 97 cases. The M-top sell mirror (58% higher afterwards) predicted nothing and is not sent."
+  "_w_bottom_note": "\u2462 W-bottom BUY on settled daily candles (Dongmin 2026-12-16). Tested 2006-2026 on the watchlist: 67% higher 20 days later vs 60% any day, 97 cases. The M-top sell mirror (58% higher afterwards) predicted nothing and is not sent.",
+  "trend_alerts": true,
+  "sell_alerts": false,
+  "_rule_note_2026_12_16": "Dongmin 2026-12-16, after the 2006-2026 test of every rule: hold; add on \u2462 W-bottom (\u2460 \u2461 BUYs are 'OK to add'); the only sell reason is a close under the 200-day average (trend_alerts), buy back above it; \u2460 \u2461 and M-top SELLs predicted nothing and are muted (sell_alerts false; currencies keep both directions); clear-out stays advice."
 }

@@ -326,7 +326,17 @@ def derive(rows, dates=None):
         "hist": hist,
         "fan": OD.fan(c),                  # 10,000 replays of the next 20 sessions, trend removed (range)
         "pattern": PT.latest(rows, dates) if dates else {},   # ③ W-bottom printed on the newest bar
+        "trend": trend200(c, dates),       # close vs its 200-day average, newest two bars
     }
+
+
+def trend200(c, dates):
+    """{date, close, sma, prev_close, prev_sma}: the newest settled close and the one before, each with
+    its own 200-day average. None with fewer than 201 bars."""
+    if not dates or len(c) < 201:
+        return None
+    s1, s0 = sum(c[-200:]) / 200, sum(c[-201:-1]) / 200
+    return {"date": dates[-1][:10], "close": c[-1], "sma": s1, "prev_close": c[-2], "prev_sma": s0}
 
 
 def rsi_acc(c, n=14):
@@ -863,6 +873,35 @@ def w_message(o, w):
     return "\n".join(lines), png
 
 
+def trend_message(o, tr, way):
+    """200-day trend break (down: reduce or step aside) or trend back (up: buy back), short form."""
+    t = o["t"]
+    gap = (tr["close"] / tr["sma"] - 1) * 100
+    focus = t in set(CFG.get("ai_group", [])) or t.endswith("-USD")
+    if way == "down":
+        lines = [f"🔻 <b>TREND BREAK · {esc(label(t))}</b>  {rate(t, tr['close'])}",
+                 f"<i>{esc(full_name(t, o))}</i>", "",
+                 f"Closed under its 200-day average ({rate(t, tr['sma'])}, {gap:+.1f}%) on {esc(tr['date'])}; "
+                 f"the day before it was above.",
+                 "📏 Your rule: reduce or step aside" + (" (this is one of your AI / crypto names, where it matters most)."
+                                                        if focus else " (mainly for AI stocks and crypto; for a core index fund, a warning)."),
+                 "Buy back when it closes above the average again."]
+        col, head = "#c62828", "Trend break: under the 200-day average"
+    else:
+        lines = [f"🔺 <b>TREND BACK · {esc(label(t))}</b>  {rate(t, tr['close'])}",
+                 f"<i>{esc(full_name(t, o))}</i>", "",
+                 f"Closed back above its 200-day average ({rate(t, tr['sma'])}, {gap:+.1f}%) on {esc(tr['date'])}.",
+                 "📏 Your rule: the trend is back, OK to buy back what you stepped out of."]
+        col, head = "#2e7d32", "Trend back: above the 200-day average"
+    lines += ["📜 Tested 2006-2026 on your watchlist: stepping aside under the 200-day average cut the worst fall "
+              "from -60% to -40% and kept most of the growth (20% a year vs 26% holding).",
+              f"<i>🕐 official close of {esc(tr['date'])} · alert only, nothing traded</i>"]
+    ev = dict(o["ev"], px=tr["close"])
+    png = price_chart(t, full_name(t, o), o["d"], ev, head, col, "200-day average shown as the dashed line",
+                      target=tr["sma"], target_label="200-day avg")
+    return "\n".join(lines), png
+
+
 def missed_closes(rows, state, fired, by_t):
     """Signals on the newest settled daily bar that no live reading sent (see decide 2a)."""
     out, acts = [], set()
@@ -881,7 +920,7 @@ def missed_closes(rows, state, fired, by_t):
                          g("c", -1), g("ma3", -1), g("up", -1), g("lo", -1), g("rsi", -1))
         if {k, r} == {"BUY", "SELL"}:
             continue
-        for side in ("BUY", "SELL"):
+        for side in (("BUY", "SELL") if (CFG.get("sell_alerts", True) or is_fx(t)) else ("BUY",)):
             legs = [l for l, st in (("k", k), ("r", r)) if st == side]
             if not legs:
                 continue
@@ -2214,13 +2253,14 @@ def decide(rows, alerts, state, sess):
     # 2. New signals at this reading, one message per ticker.
     for o in rows:
         t, ev = o["t"], o["ev"]
-        if {ev["k"], ev["r"]} == {"BUY", "SELL"}:
+        sells_on = CFG.get("sell_alerts", True) or is_fx(t)
+        if {ev["k"], ev["r"]} == {"BUY", "SELL"} and sells_on:
             key = f"{t}:MIXED:x"
             if key not in sent and fired.get(key) != bar(t):
                 record(key, t)
                 out.append(mixed_message(o, o.get("sess", sess)))
             continue
-        for side in ("BUY", "SELL"):
+        for side in (("BUY", "SELL") if sells_on else ("BUY",)):
             legs = [l for l in ("k", "r") if ev[l] == side and not done(t, side, l)
                     and f"{t}:{side}:{l}" not in pending]
             sw = (o.get("swing") or {}).get(side) or {}
@@ -2280,6 +2320,27 @@ def decide(rows, alerts, state, sess):
                 continue
             fired[f"w:{t}"] = w["date"]
             out.append(w_message(o, w))
+
+    # 2a-3. Trend break (Dongmin 16 Dec): the one sell rule with an edge in the 2006-2026 test. A settled
+    #     close under its 200-day average after a close above it: reduce or step aside. Back above:
+    #     buy back. Once per bar.
+    if CFG.get("trend_alerts", True):
+        today_ = CTX.get("today") or dt.date.today()
+        for o in rows:
+            t, tr = o["t"], o["d"].get("trend")
+            if not tr or is_fx(t) or (CFG.get("same_as") or {}).get(t) in by_t:
+                continue
+            down = tr["prev_close"] >= tr["prev_sma"] and tr["close"] < tr["sma"]
+            up = tr["prev_close"] <= tr["prev_sma"] and tr["close"] > tr["sma"]
+            if not (down or up) or fired.get(f"trend:{t}") == tr["date"]:
+                continue
+            try:
+                if (today_ - dt.date.fromisoformat(tr["date"])).days > 4:
+                    continue
+            except Exception:
+                continue
+            fired[f"trend:{t}"] = tr["date"]
+            out.append(trend_message(o, tr, "down" if down else "up"))
 
     # 2b. Touches (Dongmin 26 Nov): the price reaching the bottom line, or momentum reaching 30.
     #     Once per ticker and line per settled bar; both at once make one message.
