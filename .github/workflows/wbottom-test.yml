@@ -1,0 +1,24 @@
+name: W-bottom test
+# One-off research run (Dongmin 16 Dec): the video's RSI double-bottom entry vs Rule A.
+# Public price data only; prints results to the log and keeps them as an artifact.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy
+      - run: python3 tools/wbottom_test.py wbottom_result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wbottom-result
+          path: wbottom_result.json
