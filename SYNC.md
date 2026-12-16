@@ -104,3 +104,19 @@ ticker where the two systems disagree, with the reason. Field names are stable:
 `intraday_sent` keys are `TICKER:SIDE:leg`, with `k` = Keltner and `r` = RSI. The block includes the
 currency pairs. It never holds share counts, cash, targets or order sizes; held-but-unwatched tickers
 (SGOV, ES3) are left out of it.
+
+## The rule of 16 Dec 2026 (fields in the `settled` block)
+
+After a 2006-2026 test of every rule on the watchlist, Dongmin set: hold target weights; buy on ① Range or
+② Momentum BUY or the ③ W-bottom; the only sell reason is a close under the 200-day average; ① ② SELLs and
+the M-top fire nothing (information only). Currency pairs keep both directions.
+
+- `sma200`: the simple average of the last 200 settled closes on `bar_date`.
+- `trend`: `above` or `below` that average at the close. `trend_cross`: `down` when the close went from at or
+  above to below it on this bar (TREND BREAK), `up` for the reverse (TREND BACK), else null. Stocks, ETFs and
+  crypto only.
+- `w_bottom`: `{date, close, stop, target}` when the ③ W-bottom completed on this bar, else null. Definition in
+  `patterns.py`: a close under the lower Bollinger band (20, 2) with RSI14 < 30 after a bearish engulfing candle
+  or three red candles; a bullish engulfing candle; a second dip whose low bar closes inside the band; then a
+  bullish engulfing candle closing inside the band = BUY at that close. Stop = the second dip's low;
+  target = close + 3 x (close - stop).
