@@ -33,7 +33,9 @@ H = 20
 
 
 def chart(t, rng="max", iv="1d"):
-    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?range={rng}&interval={iv}"
+    # range=max silently returns MONTHLY bars for long histories: ask for daily bars by date instead.
+    span = f"period1=0&period2={int(time.time())}" if rng == "max" else f"range={rng}"
+    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?{span}&interval={iv}"
            "&events=split,div&includeAdjustedClose=true")
     for i in range(4):
         try:
@@ -147,7 +149,7 @@ def main():
     wR, per, span = [], {}, {}
     for t in TICKERS:
         rows, dates = chart(t)
-        if len(rows) < 300:
+        if len(rows) < 300 or (len(rows) > 1 and dates[1][:7] != dates[0][:7] and dates[2][:7] != dates[1][:7]):
             print(f"{t}: too few bars ({len(rows)})", file=sys.stderr)
             continue
         span[t] = [dates[0][:10], dates[-1][:10], len(rows)]
