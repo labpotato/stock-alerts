@@ -215,5 +215,7 @@
   "_unusual_alerts_note": "Fast / unusual-move notes on (Dongmin 2026-12-16: keep them, with a clear 'FAST DROP / FAST RISE, not a signal' header).",
   "missed_close_alerts": true,
   "long_messages": false,
-  "_messages_note": "Short signal messages (Dongmin 2026-12-16); long_messages: true brings back the detailed form. missed_close_alerts sends a signal seen on the official daily close that no live reading sent."
+  "_messages_note": "Short signal messages (Dongmin 2026-12-16); long_messages: true brings back the detailed form. missed_close_alerts sends a signal seen on the official daily close that no live reading sent.",
+  "w_bottom_alerts": true,
+  "_w_bottom_note": "\u2462 W-bottom BUY on settled daily candles (Dongmin 2026-12-16). Tested 2006-2026 on the watchlist: 67% higher 20 days later vs 60% any day, 97 cases. The M-top sell mirror (58% higher afterwards) predicted nothing and is not sent."
 }

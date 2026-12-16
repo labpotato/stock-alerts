@@ -8,6 +8,7 @@ import signals as SG                                         # noqa: E402  share
 import orders as OR
 import hedge as HG                                          # noqa: E402
 import odds as OD                                           # noqa: E402
+import patterns as PT                                       # noqa: E402
 from signals import ema, atr, rsi, states, edges             # noqa: E402,F401
 
 TOK, CHAT = os.environ.get("TG_TOKEN", ""), os.environ.get("TG_CHAT", "")
@@ -324,6 +325,7 @@ def derive(rows, dates=None):
         "closes60": c[-6:],                # for 3-day and 5-day run checks
         "hist": hist,
         "fan": OD.fan(c),                  # 10,000 replays of the next 20 sessions, trend removed (range)
+        "pattern": PT.latest(rows, dates) if dates else {},   # ③ W-bottom printed on the newest bar
     }
 
 
@@ -838,6 +840,27 @@ def short_signal(o, side, legs, earlier, sess, kind="live", at=None):
     png = price_chart(t, full_name(t, o), o["d"], ev, head, sc, note,
                       chips=[fires_chip(t, side), panel_chip(t)])
     return "\n".join(lines).replace("\n\n\n", "\n\n"), png
+
+
+W_RECORD = "Tested 2006-2026 on your watchlist: higher 20 days later 67% of the time (any day 60%), but only 97 cases: promising, not proven."
+
+
+def w_message(o, w):
+    """③ W-bottom BUY, short form."""
+    t = o["t"]
+    c, stop, tgt = w["close"], w["stop"], w["target"]
+    lines = [f"🟢 <b>BUY · ③ W-bottom · {esc(label(t))}</b>  {rate(t, c)}", f"<i>{esc(full_name(t, o))}</i>", "",
+             f"✅ ③ W-bottom: fell hard on {esc(w['first_date'])} (under its band, RSI under 30), bounced, dipped "
+             f"again but held inside the band, and turned up with a strong candle on {esc(w['date'])}.",
+             f"🎯 Stop {rate(t, stop)} ({(stop / c - 1) * 100:+.1f}%) · target {rate(t, tgt)} ({(tgt / c - 1) * 100:+.1f}%), 3× the risk",
+             ""]
+    if not is_fx(t):
+        lines.append(f"💼 {plan_text(t, 'BUY')}")
+    lines += [f"📜 {W_RECORD}", f"<i>🕐 official close of {esc(w['date'])} · alert only, nothing traded</i>"]
+    ev = dict(o["ev"], px=c)
+    png = price_chart(t, full_name(t, o), o["d"], ev, "BUY: ③ W-bottom", "#2e7d32", "second dip held inside the band",
+                      target=stop, target_label="stop")
+    return "\n".join(lines), png
 
 
 def missed_closes(rows, state, fired, by_t):
@@ -2240,6 +2263,23 @@ def decide(rows, alerts, state, sess):
     #     two hourly readings) is sent once, on the first reading after that bar has settled.
     if CFG.get("missed_close_alerts", True):
         out += missed_closes(rows, state, fired, by_t)
+
+    # 2a-2. ③ W-bottom BUY (Dongmin 16 Dec), judged on the settled daily candles: sent once, at the
+    #     first reading after the candle that completes it has closed. (The M-top, its sell mirror, was
+    #     tested and predicted nothing, so it is not sent.)
+    if CFG.get("w_bottom_alerts", True):
+        today_ = CTX.get("today") or dt.date.today()
+        for o in rows:
+            t, w = o["t"], (o["d"].get("pattern") or {}).get("w")
+            if not w or (CFG.get("same_as") or {}).get(t) in by_t or fired.get(f"w:{t}") == w["date"]:
+                continue
+            try:
+                if (today_ - dt.date.fromisoformat(w["date"])).days > 4:
+                    continue
+            except Exception:
+                continue
+            fired[f"w:{t}"] = w["date"]
+            out.append(w_message(o, w))
 
     # 2b. Touches (Dongmin 26 Nov): the price reaching the bottom line, or momentum reaching 30.
     #     Once per ticker and line per settled bar; both at once make one message.
