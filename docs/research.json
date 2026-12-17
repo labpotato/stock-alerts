@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-16",
- "generated_utc": "2026-12-16T22:46:03+00:00",
+ "as_of": "2026-12-17",
+ "generated_utc": "2026-12-17T22:46:11+00:00",
  "fundamentals": [
   {
    "ticker": "BE",
@@ -70,6 +70,102 @@
   }
  ],
  "congress": [
+  {
+   "member": "Hon. Grace Meng",
+   "district": "NY06",
+   "ticker": "GOOGL",
+   "action": "purchase",
+   "date": "2026-11-20",
+   "filed": "2026-12-16",
+   "amount": "$1,001 - $15,000",
+   "owner": "dependent child",
+   "days_to_disclose": 26,
+   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20021826.pdf"
+  },
+  {
+   "member": "Hon. William R. Timmons IV",
+   "district": "SC04",
+   "ticker": "SPCX",
+   "action": "sale",
+   "date": "2026-11-17",
+   "filed": "2026-12-15",
+   "amount": "$50,001 - $100,000",
+   "owner": "self",
+   "days_to_disclose": 28,
+   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038054.pdf"
+  },
+  {
+   "member": "Hon. Gilbert Cisneros",
+   "district": "CA31",
+   "ticker": "BE",
+   "action": "purchase",
+   "date": "2026-11-20",
+   "filed": "2026-12-15",
+   "amount": "$1,001 - $15,000",
+   "owner": "self",
+   "days_to_disclose": 25,
+   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038026.pdf"
+  },
+  {
+   "member": "Hon. Gilbert Cisneros",
+   "district": "CA31",
+   "ticker": "BE",
+   "action": "partial sale",
+   "date": "2026-11-09",
+   "filed": "2026-12-15",
+   "amount": "$1,001 - $15,000",
+   "owner": "self",
+   "days_to_disclose": 36,
+   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038026.pdf"
+  },
+  {
+   "member": "Hon. Gilbert Cisneros",
+   "district": "CA31",
+   "ticker": "NVDA",
+   "action": "partial sale",
+   "date": "2026-11-20",
+   "filed": "2026-12-15",
+   "amount": "$15,001 - $50,000",
+   "owner": "self",
+   "days_to_disclose": 25,
+   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038026.pdf"
+  },
+  {
+   "member": "Hon. Gilbert Cisneros",
+   "district": "CA31",
+   "ticker": "NVDA",
+   "action": "partial sale",
+   "date": "2026-11-13",
+   "filed": "2026-12-15",
+   "amount": "$1,001 - $15,000",
+   "owner": "self",
+   "days_to_disclose": 32,
+   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038026.pdf"
+  },
+  {
+   "member": "Hon. Gilbert Cisneros",
+   "district": "CA31",
+   "ticker": "NVDA",
+   "action": "partial sale",
+   "date": "2026-11-20",
+   "filed": "2026-12-15",
+   "amount": "$1,001 - $15,000",
+   "owner": "self",
+   "days_to_disclose": 25,
+   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038026.pdf"
+  },
+  {
+   "member": "Hon. Gilbert Cisneros",
+   "district": "CA31",
+   "ticker": "TSLA",
+   "action": "purchase",
+   "date": "2026-11-20",
+   "filed": "2026-12-15",
+   "amount": "$1,001 - $15,000",
+   "owner": "self",
+   "days_to_disclose": 25,
+   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038026.pdf"
+  },
   {
    "member": "Hon. Jonathan Jackson",
    "district": "IL01",
@@ -277,7 +373,7 @@
  ],
  "notes": {
   "fundamentals": "ok: 6 companies",
-  "congress": "ok: 3 new filings read, 1 trades in watched tickers",
+  "congress": "ok: 6 new filings read, 9 trades in watched tickers",
   "source": "day-trader-skill trader-analyst and trader-pelosi (MIT); public SEC and House Clerk data. Congress trades are disclosed up to 45 days late: public and old, not inside information."
  }
 }
