@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-18",
- "generated_utc": "2026-12-18T22:46:06+00:00",
+ "as_of": "2026-12-21",
+ "generated_utc": "2026-12-21T22:46:03+00:00",
  "fundamentals": [
   {
    "ticker": "BE",
@@ -70,6 +70,30 @@
   }
  ],
  "congress": [
+  {
+   "member": "Hon. Dan Newhouse",
+   "district": "WA04",
+   "ticker": "NVDA",
+   "action": "purchase",
+   "date": "2026-12-11",
+   "filed": "2026-12-18",
+   "amount": "$1,001 - $15,000",
+   "owner": "spouse",
+   "days_to_disclose": 7,
+   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038037.pdf"
+  },
+  {
+   "member": "Hon. John James",
+   "district": "MI10",
+   "ticker": "ANT",
+   "action": "purchase",
+   "date": "2026-11-19",
+   "filed": "2026-12-18",
+   "amount": "$1,001 - $15,000",
+   "owner": "spouse",
+   "days_to_disclose": 29,
+   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036884.pdf"
+  },
   {
    "member": "Hon. Grace Meng",
    "district": "NY06",
@@ -345,35 +369,11 @@
    "owner": "self",
    "days_to_disclose": 21,
    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035788.pdf"
-  },
-  {
-   "member": "Hon. Maria Elvira Salazar",
-   "district": "FL27",
-   "ticker": "NVDA",
-   "action": "purchase",
-   "date": "2026-10-23",
-   "filed": "2026-11-05",
-   "amount": "$1,001 - $15,000",
-   "owner": "self",
-   "days_to_disclose": 13,
-   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035778.pdf"
-  },
-  {
-   "member": "Hon. Daniel Meuser",
-   "district": "PA09",
-   "ticker": "NVDA",
-   "action": "partial sale",
-   "date": "2026-09-25",
-   "filed": "2026-11-05",
-   "amount": "$1,001 - $15,000",
-   "owner": "spouse",
-   "days_to_disclose": 41,
-   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035662.pdf"
   }
  ],
  "notes": {
   "fundamentals": "ok: 6 companies",
-  "congress": "ok: 2 new filings read, 0 trades in watched tickers",
+  "congress": "ok: 7 new filings read, 2 trades in watched tickers",
   "source": "day-trader-skill trader-analyst and trader-pelosi (MIT); public SEC and House Clerk data. Congress trades are disclosed up to 45 days late: public and old, not inside information."
  }
 }
