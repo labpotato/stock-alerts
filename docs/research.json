@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-21",
- "generated_utc": "2026-12-21T22:46:03+00:00",
+ "as_of": "2026-12-22",
+ "generated_utc": "2026-12-22T22:46:05+00:00",
  "fundamentals": [
   {
    "ticker": "BE",
@@ -70,6 +70,54 @@
   }
  ],
  "congress": [
+  {
+   "member": "Hon. Jared Moskowitz",
+   "district": "FL23",
+   "ticker": "ANT",
+   "action": "purchase",
+   "date": "2026-11-27",
+   "filed": "2026-12-21",
+   "amount": "$1,001 - $15,000",
+   "owner": "dependent child",
+   "days_to_disclose": 24,
+   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037985.pdf"
+  },
+  {
+   "member": "Hon. Jared Moskowitz",
+   "district": "FL23",
+   "ticker": "ANT",
+   "action": "purchase",
+   "date": "2026-11-25",
+   "filed": "2026-12-21",
+   "amount": "$1,001 - $15,000",
+   "owner": "self",
+   "days_to_disclose": 26,
+   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037985.pdf"
+  },
+  {
+   "member": "Hon. Jared Moskowitz",
+   "district": "FL23",
+   "ticker": "SPCX",
+   "action": "purchase",
+   "date": "2026-11-25",
+   "filed": "2026-12-21",
+   "amount": "$1,001 - $15,000",
+   "owner": "self",
+   "days_to_disclose": 26,
+   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037985.pdf"
+  },
+  {
+   "member": "Hon. Jared Moskowitz",
+   "district": "FL23",
+   "ticker": "SPCX",
+   "action": "purchase",
+   "date": "2026-11-27",
+   "filed": "2026-12-21",
+   "amount": "$1,001 - $15,000",
+   "owner": "dependent child",
+   "days_to_disclose": 24,
+   "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037985.pdf"
+  },
   {
    "member": "Hon. Dan Newhouse",
    "district": "WA04",
@@ -373,7 +421,7 @@
  ],
  "notes": {
   "fundamentals": "ok: 6 companies",
-  "congress": "ok: 7 new filings read, 2 trades in watched tickers",
+  "congress": "ok: 1 new filings read, 6 trades in watched tickers",
   "source": "day-trader-skill trader-analyst and trader-pelosi (MIT); public SEC and House Clerk data. Congress trades are disclosed up to 45 days late: public and old, not inside information."
  }
 }
