@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-28",
+ "as_of": "2026-12-29",
  "source": "SEC XBRL company facts, Yahoo Finance closes, financial time series and fund holdings; layout from ai-hedge-fund (MIT)",
  "stocks": {
   "VOO": {
@@ -60,8 +60,8 @@
    },
    "pe_now": 22.23,
    "name": "Vanguard S&P 500 ETF",
-   "price": 679.219970703125,
-   "price_date": "2026-12-28"
+   "price": 676.8699951171875,
+   "price_date": "2026-12-29"
   },
   "GOOGL": {
    "ticker": "GOOGL",
@@ -227,7 +227,7 @@
    "name": "Alphabet Inc.",
    "drift": {
     "filed": "2026-10-28",
-    "age_days": 61,
+    "age_days": 62,
     "reaction_pct": -12.71,
     "spy_pct": -1.81,
     "abnormal_pct": -10.9,
@@ -240,10 +240,10 @@
     "until_sessions": 60,
     "fresh": false
    },
-   "price": 290.1600036621094,
-   "price_date": "2026-12-28",
-   "market_cap_now": 3588698925292.9688,
-   "pe_now": 15.226093686275293
+   "price": 285.54998779296875,
+   "price_date": "2026-12-29",
+   "market_cap_now": 3531682249023.4375,
+   "pe_now": 14.984183937747408
   },
   "NVDA": {
    "ticker": "NVDA",
@@ -409,7 +409,7 @@
    "name": "NVIDIA CORP",
    "drift": {
     "filed": "2026-11-17",
-    "age_days": 41,
+    "age_days": 42,
     "reaction_pct": -6.51,
     "spy_pct": -3.25,
     "abnormal_pct": -3.25,
@@ -422,10 +422,10 @@
     "until_sessions": 60,
     "fresh": false
    },
-   "price": 141.85000610351562,
-   "price_date": "2026-12-28",
-   "market_cap_now": 3430784247619.629,
-   "pe_now": 15.163285162027211
+   "price": 140.11000061035156,
+   "price_date": "2026-12-29",
+   "market_cap_now": 3388700474761.963,
+   "pe_now": 14.977284468752046
   },
   "TSLA": {
    "ticker": "TSLA",
@@ -591,7 +591,7 @@
    "name": "Tesla, Inc.",
    "drift": {
     "filed": "2026-10-21",
-    "age_days": 68,
+    "age_days": 69,
     "reaction_pct": -0.4,
     "spy_pct": -1.18,
     "abnormal_pct": 0.78,
@@ -603,10 +603,10 @@
     "view": "none",
     "fresh": false
    },
-   "price": 385.8299865722656,
-   "price_date": "2026-12-28",
-   "market_cap_now": 1366223982452.3926,
-   "pe_now": 424.55686216668505
+   "price": 384.239990234375,
+   "price_date": "2026-12-29",
+   "market_cap_now": 1360593805419.9219,
+   "pe_now": 422.80727328151704
   },
   "PLTR": {
    "ticker": "PLTR",
@@ -772,7 +772,7 @@
    "name": "Palantir Technologies Inc.",
    "drift": {
     "filed": "2026-11-02",
-    "age_days": 56,
+    "age_days": 57,
     "reaction_pct": -6.74,
     "spy_pct": 1.47,
     "abnormal_pct": -8.21,
@@ -785,10 +785,10 @@
     "until_sessions": 60,
     "fresh": false
    },
-   "price": 206.82000732421875,
-   "price_date": "2026-12-28",
-   "market_cap_now": 532339394171.9971,
-   "pe_now": 145.08698829060413
+   "price": 208.52999877929688,
+   "price_date": "2026-12-29",
+   "market_cap_now": 536740785638.0005,
+   "pe_now": 146.28657005945604
   },
   "SOXX": {
    "ticker": "SOXX",
@@ -848,8 +848,8 @@
    },
    "pe_now": 23.83,
    "name": "iShares Semiconductor ETF",
-   "price": 142.61000061035156,
-   "price_date": "2026-12-28"
+   "price": 139.97000122070312,
+   "price_date": "2026-12-29"
   },
   "BE": {
    "ticker": "BE",
@@ -1015,7 +1015,7 @@
    "name": "Bloom Energy Corp",
    "drift": {
     "filed": "2026-10-22",
-    "age_days": 67,
+    "age_days": 68,
     "reaction_pct": -14.51,
     "spy_pct": -1.0,
     "abnormal_pct": -13.51,
@@ -1028,10 +1028,10 @@
     "until_sessions": 60,
     "fresh": false
    },
-   "price": 214.13999938964844,
-   "price_date": "2026-12-28",
-   "market_cap_now": 69443246262.0697,
-   "pe_now": 132.79162262872615
+   "price": 208.50999450683594,
+   "price_date": "2026-12-29",
+   "market_cap_now": 67617497608.62732,
+   "pe_now": 129.30036697388718
   },
   "AIPO": {
    "ticker": "AIPO",
@@ -1091,8 +1091,8 @@
    },
    "pe_now": 25.91,
    "name": "Defiance AI & Power Infrastructure ETF",
-   "price": 24.270000457763672,
-   "price_date": "2026-12-28"
+   "price": 23.969999313354492,
+   "price_date": "2026-12-29"
   },
   "BOTZ": {
    "ticker": "BOTZ",
@@ -1152,8 +1152,8 @@
    },
    "pe_now": 27.67,
    "name": "Global X Robotics & Artificial Intelligence ETF",
-   "price": 31.469999313354492,
-   "price_date": "2026-12-28"
+   "price": 31.360000610351562,
+   "price_date": "2026-12-29"
   },
   "XLV": {
    "ticker": "XLV",
@@ -1213,8 +1213,8 @@
    },
    "pe_now": 31.36,
    "name": "State Street Health Care Select Sector SPDR ETF",
-   "price": 181.35000610351562,
-   "price_date": "2026-12-28"
+   "price": 181.7100067138672,
+   "price_date": "2026-12-29"
   },
   "XLF": {
    "ticker": "XLF",
@@ -1274,8 +1274,8 @@
    },
    "pe_now": 16.15,
    "name": "State Street Financial Select Sector SPDR ETF",
-   "price": 55.97999954223633,
-   "price_date": "2026-12-28"
+   "price": 55.970001220703125,
+   "price_date": "2026-12-29"
   },
   "ITA": {
    "ticker": "ITA",
@@ -1335,8 +1335,8 @@
    },
    "pe_now": 29.26,
    "name": "iShares U.S. Aerospace & Defense ETF",
-   "price": 75.5199966430664,
-   "price_date": "2026-12-28"
+   "price": 75.04000091552734,
+   "price_date": "2026-12-29"
   },
   "QQQ": {
    "ticker": "QQQ",
@@ -1396,8 +1396,8 @@
    },
    "pe_now": 24.74,
    "name": "Invesco QQQ Trust",
-   "price": 678.6699829101562,
-   "price_date": "2026-12-28"
+   "price": 674.719970703125,
+   "price_date": "2026-12-29"
   },
   "XLB": {
    "ticker": "XLB",
@@ -1457,8 +1457,8 @@
    },
    "pe_now": 23.49,
    "name": "State Street Materials Select Sector SPDR ETF",
-   "price": 49.869998931884766,
-   "price_date": "2026-12-28"
+   "price": 49.97999954223633,
+   "price_date": "2026-12-29"
   },
   "XLP": {
    "ticker": "XLP",
@@ -1518,8 +1518,8 @@
    },
    "pe_now": 26.18,
    "name": "State Street Consumer Staples Select Sector SPDR ETF",
-   "price": 89.29000091552734,
-   "price_date": "2026-12-28"
+   "price": 89.23999786376953,
+   "price_date": "2026-12-29"
   },
   "IQQ": {
    "ticker": "IQQ",
@@ -1579,8 +1579,8 @@
    },
    "pe_now": 24.76,
    "name": "iShares Nasdaq 100 ETF",
-   "price": 22.959999084472656,
-   "price_date": "2026-12-28"
+   "price": 22.84000015258789,
+   "price_date": "2026-12-29"
   }
  },
  "errors": {
